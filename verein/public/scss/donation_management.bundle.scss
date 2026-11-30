@@ -525,6 +525,33 @@
 	text-align: center;
 }
 
+@media (min-width: 1001px) {
+	.donors-page .filter-row {
+		grid-auto-flow: column;
+		grid-auto-columns: max-content;
+	}
+}
+
+.donor-address-list {
+	min-width: 720px;
+}
+
+.donor-address-subtitle {
+	display: block;
+	font-size: var(--text-sm);
+	font-weight: normal;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.donors-page .filter-row .form-group {
+	margin-bottom: 0;
+}
+
+.donors-page .filter-row > button {
+	height: var(--input-height);
+}
+
 .donors-page table {
 	margin-bottom: 0;
 	min-width: 860px;
@@ -649,7 +676,8 @@
 }
 
 @media (max-width: 1000px) {
-	.donors-page .filter-row {
+	.donors-page .filter-row,
+	.donors-page .filter-row.company-filter-hidden {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	}
 }
@@ -669,6 +697,7 @@
 }
 
 @media (max-width: 560px) {
+	.donors-page .filter-row.company-filter-hidden,
 	.donation-list-page .filter-row,
 	.donation-list-page .kpi-grid {
 		grid-template-columns: minmax(0, 1fr);

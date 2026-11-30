@@ -247,7 +247,7 @@ def get_order_clause(order_by: str | None, order_direction: str | None) -> str:
 		order_by = "amount"
 		order_direction = "desc"
 	direction = "asc" if (order_direction or "").lower() == "asc" else "desc"
-	return f"{order_columns[order_by]} {direction}, coalesce(`full_name`, `name`) asc"
+	return f"{order_columns[order_by]} {direction}, coalesce(`full_name`, `name`) asc, `name` asc"
 
 
 @frappe.whitelist()

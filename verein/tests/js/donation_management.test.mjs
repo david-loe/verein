@@ -313,6 +313,7 @@ for (const [Page, load, generation, resultField] of [
       },
       tableControls: { filters: {}, sort: null, cancel_pending() {} },
       loadMore: { $row: element(), $button: element(), set_loading() {} },
+      $addressListButton: element(),
       sync_booking_filter_context() {},
       show_loading() {},
       render() {
@@ -331,6 +332,44 @@ for (const [Page, load, generation, resultField] of [
     assert.equal(renders, 1);
   });
 }
+
+test("address list rows preserve missing contacts and safely format address lines", () => {
+  const page = Object.create(DonorsPage.prototype);
+  globalThis.format_currency = (value) => `EUR ${value.toFixed(2)}`;
+  const html = page.render_address_row({
+    name: "test-1",
+    full_name: "Jo & Pat",
+    address_line_1: "Hof <A>",
+    postal_code: "01234",
+    city: "Dresden",
+    booking_count: 2,
+    amount: 20.5,
+  });
+  const cells = [...html.matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map((m) => m[1]);
+  assert.deepEqual(cells, [
+    "Jo &amp; Pat", "Hof &lt;A><br>01234 Dresden", "", "", "2", "EUR 20.50",
+  ]);
+  assert.equal(page.format_address({}), "");
+});
+
+test("address list subtitle uses the selected label, effective dates and active filters", () => {
+  const page = Object.create(DonorsPage.prototype);
+  page.filters = {
+    costCenterControl: { df: { options: [{ value: "id", label: "100 – Nord" }] } },
+    companies: ["A"],
+    companyControl: { get_value: () => "A" },
+  };
+  frappe.datetime.str_to_user = (date) => date.split("-").reverse().join(".");
+  const query = { cost_center: "id", from_date: "2026-03-01", to_date: "2026-04-30", search: "  " };
+  assert.equal(page.address_list_subtitle(query), "Cost Center: 100 – Nord · Period: 01.03.2026 – 30.04.2026");
+
+  page.filters.companies.push("B");
+  const effective = { from_date: "2026-05-01", to_date: "2026-05-01" };
+  assert.equal(
+    page.address_list_subtitle({ ...query, from_date: "", search: " Ada " }, effective),
+    "Company: A · Cost Center: 100 – Nord · Period: 01.05.2026 · Search: Ada"
+  );
+});
 
 test("donors show a linked badge for each request status beside the donor name", () => {
   const page = Object.create(DonorsPage.prototype);

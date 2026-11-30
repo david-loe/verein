@@ -54,6 +54,11 @@ export class DonorsPage {
 			'<div class="donation-management donation-list-page donors-page d-flex flex-column m-2 m-sm-3">'
 		).appendTo(this.page.main);
 		this.filters.mount(this.$root);
+		this.$addressListButton = $('<button type="button" class="btn btn-secondary">')
+			.text(__("Address List"))
+			.prop("disabled", true)
+			.on("click", () => this.show_address_list())
+			.appendTo(this.filters.$filterRow);
 
 		this.$emptyState = $('<div class="empty-state">').hide().appendTo(this.$root);
 		this.$kpiGrid = $('<div class="kpi-grid">').appendTo(this.$root);
@@ -74,6 +79,7 @@ export class DonorsPage {
 
 	async refresh() {
 		this.invalidate_requests();
+		this.$addressListButton.prop("disabled", true);
 		this.tableControls.cancel_pending();
 		const available = await this.filters.refresh();
 		if (this.destroyed || available === null) return;
@@ -84,11 +90,31 @@ export class DonorsPage {
 		await this.load_donors(true);
 	}
 
+	get_donor_query() {
+		return {
+			cost_center: this.filters.costCenterControl.get_value(),
+			from_date: this.filters.fromDateControl.get_value(),
+			to_date: this.filters.toDateControl.get_value(),
+			search: this.tableControls.filters.search,
+			order_by: this.tableControls.sort?.field || "amount",
+			order_direction: this.tableControls.sort?.direction || "desc",
+		};
+	}
+
+	async fetch_donor_page(query, offset) {
+		const response = await frappe.call({
+			method: "verein.donation_management.supporter_donors.get_donors",
+			args: { ...query, limit_start: offset, limit: DONOR_PAGE_LENGTH },
+		});
+		return response.message || {};
+	}
+
 	async load_donors(reset) {
 		this.tableControls.cancel_pending();
 		this.filters.cancel_pending();
-		const costCenter = this.filters.costCenterControl.get_value();
-		if (!costCenter) {
+		const query = this.get_donor_query();
+		this.$addressListButton.prop("disabled", !query.cost_center);
+		if (!query.cost_center) {
 			return;
 		}
 		const requestGeneration = ++this.donorRequestGeneration;
@@ -106,23 +132,10 @@ export class DonorsPage {
 
 		this.loadMore.set_loading(true);
 		try {
-			const response = await frappe.call({
-				method: "verein.donation_management.supporter_donors.get_donors",
-				args: {
-					cost_center: costCenter,
-					from_date: this.filters.fromDateControl.get_value(),
-					to_date: this.filters.toDateControl.get_value(),
-					search: this.tableControls.filters.search,
-					limit_start: reset ? 0 : this.nextLimitStart,
-					limit: DONOR_PAGE_LENGTH,
-					order_by: this.tableControls.sort?.field || "amount",
-					order_direction: this.tableControls.sort?.direction || "desc",
-				},
-			});
+			const data = await this.fetch_donor_page(query, reset ? 0 : this.nextLimitStart);
 			if (requestGeneration !== this.donorRequestGeneration) {
 				return;
 			}
-			const data = response.message || {};
 			this.summary = data.summary || {};
 			this.kpiPeriodLabel = this.filters.get_period_label(data);
 			this.hasMore = Boolean(data.has_more);
@@ -523,8 +536,8 @@ export class DonorsPage {
 		};
 	}
 
-	render_contact_html(donor) {
-		const address = [
+	format_address(donor) {
+		return [
 			donor.address_line_1,
 			donor.address_line_2,
 			[donor.postal_code, donor.city].filter(Boolean).join(" "),
@@ -533,10 +546,110 @@ export class DonorsPage {
 			.filter(Boolean)
 			.map((value) => escape_html(value))
 			.join("<br>");
+	}
+
+	address_list_subtitle(query, period = query) {
+		const { costCenterControl, companies, companyControl } = this.filters;
+		const center = costCenterControl.df.options.find((option) => option.value === query.cost_center);
+		const parts = [];
+		if (companies.length > 1) {
+			parts.push(`${__("Company")}: ${companyControl.get_value()}`);
+		}
+		parts.push(`${__("Cost Center")}: ${center?.label || query.cost_center}`);
+		if (period.from_date && period.to_date) {
+			const from = frappe.datetime.str_to_user(period.from_date);
+			const to = frappe.datetime.str_to_user(period.to_date);
+			parts.push(`${__("Period")}: ${from === to ? from : `${from} – ${to}`}`);
+		}
+		if (query.search?.trim()) {
+			parts.push(`${__("Search")}: ${query.search.trim()}`);
+		}
+		return parts.join(" · ");
+	}
+
+	async show_address_list() {
+		const query = this.get_donor_query();
+		if (!query.cost_center || this.addressDialog) return;
+
+		const dialog = new frappe.ui.Dialog({
+			title: __("Address List"),
+			size: "extra-large",
+			onhide: () => {
+				this.addressDialog = null;
+			},
+		});
+		this.addressDialog = dialog;
+		const $subtitle = $('<small class="donor-address-subtitle text-muted">')
+			.text(this.address_list_subtitle(query))
+			.appendTo(dialog.$wrapper.find(".modal-title"));
+		dialog.$wrapper.one("hidden.bs.modal", () => dialog.$wrapper.remove());
+		const columns = [
+			__("Name"),
+			__("Address"),
+			__("Phone"),
+			__("Email Address"),
+			__("Bookings"),
+			__("Donation Amount"),
+		];
+		const headings = columns.map((label) => `<th scope="col">${escape_html(label)}</th>`);
+		dialog.$body.html(`
+			<div class="table-responsive">
+				<table class="table table-bordered donor-address-list">
+					<thead><tr>${headings.join("")}</tr></thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		`);
+		const $rows = dialog.$body.find("tbody");
+		const $status = $('<div role="status" class="text-muted text-center">').appendTo(dialog.$body);
+		let offset = 0;
+		let loading = false;
+		const loadPage = async () => {
+			if (loading) return;
+			loading = true;
+			loadMore.set_loading(true);
+			$status.text(__("Loading data..."));
+			try {
+				const data = await this.fetch_donor_page(query, offset);
+				if (this.addressDialog !== dialog) return;
+				if (!offset && (!query.from_date || !query.to_date)) {
+					$subtitle.text(this.address_list_subtitle(query, data));
+				}
+				const donors = data.donors || [];
+				$rows.append(donors.map((donor) => this.render_address_row(donor)).join(""));
+				offset = data.next_limit_start;
+				$status.text(offset ? "" : __("No donors found for the selected filters."));
+				loadMore.$row.toggle(Boolean(data.has_more));
+			} catch (error) {
+				if (this.addressDialog !== dialog) return;
+				$status.text(error.message || __("Donors could not be loaded."));
+				loadMore.$row.show();
+			} finally {
+				loading = false;
+				loadMore.set_loading(false);
+			}
+		};
+		const loadMore = new LoadMore(dialog.$body, loadPage);
+		dialog.show();
+		await loadPage();
+	}
+
+	render_address_row(donor) {
+		return `<tr>
+			<td>${escape_html(donor.full_name || donor.name)}</td>
+			<td>${this.format_address(donor)}</td>
+			<td>${escape_html(donor.phone)}</td>
+			<td>${escape_html(donor.email_address)}</td>
+			<td class="text-right">${escape_html(donor.booking_count || 0)}</td>
+			<td class="text-right text-nowrap">${format_money(donor.amount)}</td>
+		</tr>`;
+	}
+
+	render_contact_html(donor) {
 		const rows = [
 			[__("Email Address"), donor.email_address],
 			[__("Phone"), donor.phone],
-			[__("Address"), address],
+			[__("Address"), this.format_address(donor)],
 		]
 			.map(
 				([label, value]) => `
@@ -589,6 +702,7 @@ export class DonorsPage {
 	}
 
 	invalidate_requests() {
+		this.addressDialog?.hide();
 		++this.donorRequestGeneration;
 		this.expandedDonors.clear();
 		this.donorBookings = {};

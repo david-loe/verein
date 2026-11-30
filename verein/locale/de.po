@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Verein VERSION\n"
 "Report-Msgid-Bugs-To: kontakt@david-loe.de\n"
-"POT-Creation-Date: 2026-11-25 15:50+0000\n"
+"POT-Creation-Date: 2026-11-30 09:29+0000\n"
 "PO-Revision-Date: 2026-03-23 12:50+0000\n"
 "Last-Translator: kontakt@david-loe.de\n"
 "Language: de\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.16.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: verein/donation_management/doctype/cost_center_budget/cost_center_budget.py:47
 msgid "A Cost Center Budget already exists for this cost center and start date."
@@ -27,7 +27,7 @@ msgid "A supporter cannot be married to themselves."
 msgstr "Ein Supporter kann nicht mit sich selbst verheiratet sein."
 
 #. Label of the access_level (Select) field in DocType 'Cost Center Access'
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:60
 msgid "Access Level"
 msgstr "Zugriffsstufe"
 
@@ -36,20 +36,20 @@ msgid "Access Level must be View or Manage."
 msgstr "Die Zugriffsstufe muss Ansehen oder Verwalten sein."
 
 #: verein/public/js/donation_management/cost_center_bookings.js:220
-#: verein/public/js/donation_management/donors.js:370
+#: verein/public/js/donation_management/donors.js:383
 msgid "Account"
 msgstr "Konto"
 
 #. Label of the active (Check) field in DocType 'Cost Center Access'
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:52
 msgid "Active"
 msgstr "Aktiv"
 
 #. Label of the active_since (Datetime) field in DocType 'Donation Notification
 #. Delivery'
 #. Rule'
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
-#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:39
+#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json:43
 msgid "Active Since"
 msgstr "Aktiv seit"
 
@@ -64,17 +64,18 @@ msgstr "Unterstützer hinzufügen"
 
 #. Label of the address_section (Section Break) field in DocType 'Network'
 #. Label of the address_section (Section Break) field in DocType 'Supporter'
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter/supporter.json
-#: verein/public/js/donation_management/donors.js:539
-#: verein/public/js/donation_management/donors.js:544
+#: verein/contact_management/doctype/network/network.json:53
+#: verein/contact_management/doctype/supporter/supporter.json:133
+#: verein/public/js/donation_management/donors.js:588
+#: verein/public/js/donation_management/donors.js:652
+#: verein/public/js/donation_management/donors.js:657
 msgid "Address"
 msgstr "Adresse"
 
 #. Label of the address_line_1 (Data) field in DocType 'Network'
 #. Label of the address_line_1 (Data) field in DocType 'Supporter'
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/network/network.json:58
+#: verein/contact_management/doctype/supporter/supporter.json:97
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:24
 #: verein/public/js/donation_management/donors.js:20
 msgid "Address Line 1"
@@ -82,14 +83,19 @@ msgstr "Adresszeile 1"
 
 #. Label of the address_line_2 (Data) field in DocType 'Network'
 #. Label of the address_line_2 (Data) field in DocType 'Supporter'
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/network/network.json:77
+#: verein/contact_management/doctype/supporter/supporter.json:146
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:25
 #: verein/public/js/donation_management/donors.js:21
 msgid "Address Line 2"
 msgstr "Adresszeile 2"
 
-#: verein/public/js/donation_management/donors.js:217
+#: verein/public/js/donation_management/donors.js:58
+#: verein/public/js/donation_management/donors.js:575
+msgid "Address List"
+msgstr "Adressliste"
+
+#: verein/public/js/donation_management/donors.js:230
 msgid "Address Modified"
 msgstr "Adresse geändert"
 
@@ -99,19 +105,19 @@ msgstr "Alle Konten"
 
 #. Label of the allow_group_cost_centers (Check) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:18
 msgid "Allow Group Cost Centers"
 msgstr "Gruppen-Kostenstellen erlauben"
 
 #. Description of the 'Allow Group Cost Centers' (Check) field in DocType
 #. 'Donation Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:15
 msgid "Allow group cost centers to be selected in Donation Management pages."
 msgstr "Erlaubt die Auswahl von Gruppen-Kostenstellen auf den Seiten der Spendenverwaltung."
 
 #. Label of the amount_section (Section Break) field in DocType 'Cost Center
 #. Budget'
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:43
 msgid "Amount"
 msgstr "Betrag"
 
@@ -134,8 +140,8 @@ msgstr "Genehmigen und weiter"
 
 #. Option for the 'Status' (Select) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
-#: verein/public/js/donation_management/donors.js:310
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:117
+#: verein/public/js/donation_management/donors.js:323
 msgid "Approved"
 msgstr "Genehmigt"
 
@@ -152,9 +158,10 @@ msgid "Balance could not be loaded."
 msgstr "Saldo konnte nicht geladen werden."
 
 #. Label of a Sidebar Item
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/donation_management/sidebar/donation_management/donation_management.json:27
 #: verein/public/js/donation_management/cost_center_bookings.js:25
-#: verein/public/js/donation_management/donors.js:205
+#: verein/public/js/donation_management/donors.js:218
+#: verein/public/js/donation_management/donors.js:591
 msgid "Bookings"
 msgstr "Buchungen"
 
@@ -168,7 +175,7 @@ msgid "Budget"
 msgstr "Budget"
 
 #. Label of the budget_amount (Currency) field in DocType 'Cost Center Budget'
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:49
 #: verein/public/js/donation_management/cost_center_overview.js:373
 msgid "Budget Amount"
 msgstr "Budgetbetrag"
@@ -185,20 +192,21 @@ msgstr "Budgetabweichung"
 msgid "Budget Delta shows the difference between income and budget."
 msgstr "Budgetabweichung zeigt die Differenz zwischen Einnahmen und Budget."
 
-#: verein/public/js/donation_management/donors.js:320
+#: verein/public/js/donation_management/donors.js:333
+#, python-brace-format
 msgid "Change Request: {0}"
 msgstr "Änderungsantrag: {0}"
 
 #. Label of the changes (Table) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:70
 msgid "Changes"
 msgstr "Änderungen"
 
 #. Label of the city (Data) field in DocType 'Network'
 #. Label of the city (Data) field in DocType 'Supporter'
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/network/network.json:63
+#: verein/contact_management/doctype/supporter/supporter.json:108
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:20
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:45
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:27
@@ -206,60 +214,61 @@ msgstr "Änderungen"
 msgid "City"
 msgstr "Ort"
 
-#: verein/public/js/donation_management/donors.js:256
+#: verein/public/js/donation_management/donors.js:269
 msgid "Collapse"
 msgstr "Einklappen"
 
 #. Label of the company (Link) field in DocType 'Cost Center Access'
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:31
+#: verein/public/js/donation_management/donors.js:556
 #: verein/public/js/donation_management/filters.js:21
 #: verein/public/js/donation_management/notifications.js:156
 msgid "Company"
 msgstr "Unternehmen"
 
 #. Option for the 'Status' (Select) field in DocType 'Geocoding Job'
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:45
 msgid "Completed"
 msgstr "Abgeschlossen"
 
 #. Label of the contact_section (Section Break) field in DocType 'Supporter'
 #. Label of the contact_tab (Tab Break) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
-#: verein/public/js/donation_management/donors.js:270
+#: verein/contact_management/doctype/supporter/supporter.json:92
+#: verein/public/js/donation_management/donors.js:283
 msgid "Contact"
 msgstr "Kontakt"
 
 #. Title of a Sidebar
 #. Label of a Desktop Icon
-#: verein/contact_management/sidebar/contact_management/contact_management.json
-#: verein/desktop_icon/contact_management.json
+#: verein/contact_management/sidebar/contact_management/contact_management.json:64
+#: verein/desktop_icon/contact_management.json:10
 msgid "Contact Management"
 msgstr "Kontaktverwaltung"
 
 #. Name of a role
-#: verein/contact_management/doctype/experience/experience.json
-#: verein/contact_management/doctype/experience_type/experience_type.json
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/network_type/network_type.json
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/experience/experience.json:85
+#: verein/contact_management/doctype/experience_type/experience_type.json:52
+#: verein/contact_management/doctype/network/network.json:155
+#: verein/contact_management/doctype/network_type/network_type.json:52
+#: verein/contact_management/doctype/supporter/supporter.json:280
 msgid "Contact Manager"
 msgstr "Kontaktmanager"
 
 #. Label of the contact_status_section (Section Break) field in DocType
 #. 'Supporter'
 #. Label of the status (Select) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
-#: verein/public/js/donation_management/donors.js:300
+#: verein/contact_management/doctype/supporter/supporter.json:202
+#: verein/public/js/donation_management/donors.js:313
 msgid "Contact Status"
 msgstr "Kontaktstatus"
 
-#: verein/public/js/donation_management/donors.js:585
+#: verein/public/js/donation_management/donors.js:698
 msgid "Contact change request created."
 msgstr "Kontaktänderungsanfrage wurde erstellt."
 
 #. Description of the 'Cost Center Display' (Select) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:22
 msgid "Controls how cost centers are displayed in Donation Management selections."
 msgstr "Legt fest, wie Kostenstellen in den Auswahlen der Spendenverwaltung angezeigt werden."
 
@@ -275,55 +284,57 @@ msgstr "Koordinaten"
 #. Rule'
 #. Label of the cost_center (Link) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
-#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:41
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:22
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:33
+#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json:18
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:58
 #: verein/public/js/donation_management/cost_center_select.js:29
+#: verein/public/js/donation_management/donors.js:558
 #: verein/public/js/donation_management/filters.js:22
 msgid "Cost Center"
 msgstr "Kostenstelle"
 
 #. Name of a DocType
 #. Label of a Sidebar Item
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:70
+#: verein/donation_management/sidebar/donation_management/donation_management.json:86
 msgid "Cost Center Access"
 msgstr "Kostenstellenzugriff"
 
 #. Name of a DocType
 #. Label of a Sidebar Item
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:63
+#: verein/donation_management/sidebar/donation_management/donation_management.json:110
 msgid "Cost Center Budget"
 msgstr "Kostenstellenbudget"
 
 #. Label of the cost_center_display (Select) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:25
 msgid "Cost Center Display"
 msgstr "Kostenstellenanzeige"
 
 #. Option for the 'Cost Center Display' (Select) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:26
 msgid "Cost Center Name"
 msgstr "Kostenstellenname"
 
 #. Option for the 'Cost Center Display' (Select) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:26
 msgid "Cost Center Number and Name"
 msgstr "Kostenstellennummer und -name"
 
 #. Label of a Sidebar Item
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/donation_management/sidebar/donation_management/donation_management.json:15
 #: verein/public/js/donation_management/cost_center_overview.js:21
 msgid "Cost Center Overview"
 msgstr "Kostenstellenübersicht"
 
 #: verein/donation_management/doctype/cost_center_access/cost_center_access.py:41
+#, python-brace-format
 msgid "Cost Center {0} belongs to company {1}, not {2}."
 msgstr "Die Kostenstelle {0} gehört zum Unternehmen {1}, nicht zu {2}."
 
@@ -333,6 +344,7 @@ msgstr "Die Kostenstelle {0} gehört zum Unternehmen {1}, nicht zu {2}."
 #: verein/donation_management/doctype/cost_center_access/cost_center_access.py:35
 #: verein/donation_management/supporter_donors.py:39
 #: verein/donation_management/supporter_donors.py:268
+#, python-brace-format
 msgid "Cost Center {0} was not found."
 msgstr "Kostenstelle {0} wurde nicht gefunden."
 
@@ -342,8 +354,8 @@ msgstr "Ort konnte nicht aufgelöst werden."
 
 #. Label of the country (Link) field in DocType 'Network'
 #. Label of the country (Link) field in DocType 'Supporter'
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/network/network.json:82
+#: verein/contact_management/doctype/supporter/supporter.json:102
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:28
 #: verein/public/js/donation_management/donors.js:24
 msgid "Country"
@@ -351,7 +363,7 @@ msgstr "Land"
 
 #. Label of the current_value (Small Text) field in DocType 'Supporter Contact
 #. Change Request Field'
-#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json
+#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json:33
 msgid "Current Value"
 msgstr "Aktueller Wert"
 
@@ -371,15 +383,15 @@ msgstr "Die Daten konnten nicht geladen werden."
 
 #. Label of the date (Date) field in DocType 'Experience'
 #. Label of the date (Date) field in DocType 'Supporter Experience'
-#: verein/contact_management/doctype/experience/experience.json
-#: verein/contact_management/doctype/supporter_experience/supporter_experience.json
+#: verein/contact_management/doctype/experience/experience.json:43
+#: verein/contact_management/doctype/supporter_experience/supporter_experience.json:39
 #: verein/public/js/donation_management/cost_center_bookings.js:217
-#: verein/public/js/donation_management/donors.js:368
+#: verein/public/js/donation_management/donors.js:381
 msgid "Date"
 msgstr "Datum"
 
 #. Label of the date_of_birth (Date) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:73
 msgid "Date of Birth"
 msgstr "Geburtsdatum"
 
@@ -388,23 +400,23 @@ msgid "Default"
 msgstr "Standard"
 
 #. Label of the default_map_latitude (Float) field in DocType 'Geo Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:91
 msgid "Default Latitude"
 msgstr "Standard-Breitengrad"
 
 #. Label of the default_map_longitude (Float) field in DocType 'Geo Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:102
 msgid "Default Longitude"
 msgstr "Standard-Längengrad"
 
 #. Label of the default_map_section (Section Break) field in DocType 'Geo
 #. Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:85
 msgid "Default Map"
 msgstr "Standardkarte"
 
 #. Label of the default_map_zoom (Int) field in DocType 'Geo Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:109
 msgid "Default Zoom"
 msgstr "Standard-Zoom"
 
@@ -423,46 +435,47 @@ msgid "Distance (km)"
 msgstr "Distanz (km)"
 
 #: verein/public/js/donation_management/cost_center_bookings.js:218
-#: verein/public/js/donation_management/donors.js:178
-#: verein/public/js/donation_management/donors.js:201
-#: verein/public/js/donation_management/donors.js:369
+#: verein/public/js/donation_management/donors.js:191
+#: verein/public/js/donation_management/donors.js:214
+#: verein/public/js/donation_management/donors.js:382
+#: verein/public/js/donation_management/donors.js:592
 msgid "Donation Amount"
 msgstr "Spendenbetrag"
 
 #. Label of the notify_large_donation (Check) field in DocType 'Donation
 #. Notification Rule'
-#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json
+#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json:32
 msgid "Donation At or Above Threshold"
 msgstr "Spende ab Schwellenbetrag"
 
 #. Label of a Desktop Icon
 #. Title of a Sidebar
-#: verein/desktop_icon/donation_management.json
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/desktop_icon/donation_management.json:10
+#: verein/donation_management/sidebar/donation_management/donation_management.json:123
 msgid "Donation Management"
 msgstr "Spendenverwaltung"
 
 #. Name of a role
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
-#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:93
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:86
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:56
+#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json:48
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:178
 msgid "Donation Management Manager"
 msgstr "Spendenverwaltung Manager"
 
 #. Name of a DocType
 #. Label of a Sidebar Item
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:44
+#: verein/donation_management/sidebar/donation_management/donation_management.json:74
 msgid "Donation Management Settings"
 msgstr "Einstellungen der Spendenverwaltung"
 
 #. Name of a role
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
-#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:99
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:93
+#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json:52
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:184
 msgid "Donation Management User"
 msgstr "Spendenverwaltung Benutzer"
 
@@ -474,17 +487,17 @@ msgid "Donation Management could not be loaded. Please reload the page."
 msgstr "Die Spendenverwaltung konnte nicht geladen werden. Bitte laden Sie die Seite neu."
 
 #. Name of a DocType
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:61
 msgid "Donation Notification Delivery"
 msgstr "Versand einer Spendenbenachrichtigung"
 
 #. Name of a DocType
-#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json
+#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json:40
 msgid "Donation Notification Preferences"
 msgstr "Persönliche Spendenbenachrichtigungen"
 
 #. Name of a DocType
-#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json
+#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json:52
 msgid "Donation Notification Rule"
 msgstr "Spendenbenachrichtigungsregel"
 
@@ -492,7 +505,7 @@ msgstr "Spendenbenachrichtigungsregel"
 msgid "Donation at or above threshold"
 msgstr "Spende ab Schwellenbetrag"
 
-#: verein/public/js/donation_management/donors.js:459
+#: verein/public/js/donation_management/donors.js:472
 msgid "Donation bookings could not be loaded."
 msgstr "Spendenbuchungen konnten nicht geladen werden."
 
@@ -500,23 +513,24 @@ msgstr "Spendenbuchungen konnten nicht geladen werden."
 msgid "Donation summary"
 msgstr "Spendenübersicht"
 
-#: verein/public/js/donation_management/donors.js:198
+#: verein/public/js/donation_management/donors.js:211
 msgid "Donor"
 msgstr "Spender"
 
 #. Label of a Sidebar Item
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/donation_management/sidebar/donation_management/donation_management.json:39
 #: verein/public/js/donation_management/donors.js:39
-#: verein/public/js/donation_management/donors.js:177
+#: verein/public/js/donation_management/donors.js:190
 msgid "Donors"
 msgstr "Spender"
 
-#: verein/public/js/donation_management/donors.js:136
+#: verein/public/js/donation_management/donors.js:149
+#: verein/public/js/donation_management/donors.js:625
 msgid "Donors could not be loaded."
 msgstr "Spender konnten nicht geladen werden."
 
 #. Option for the 'Contact Status' (Select) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:211
 #: verein/contact_management/doctype/supporter/test_supporter.py:64
 msgid "Duplicate"
 msgstr "Doppelanlage"
@@ -539,16 +553,17 @@ msgid "Email"
 msgstr "E-Mail"
 
 #. Label of the email_address (Data) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:121
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:22
 #: verein/public/js/donation_management/donors.js:18
-#: verein/public/js/donation_management/donors.js:537
+#: verein/public/js/donation_management/donors.js:590
+#: verein/public/js/donation_management/donors.js:650
 msgid "Email Address"
 msgstr "E-Mail-Adresse"
 
 #. Label of the email_queue (Data) field in DocType 'Donation Notification
 #. Delivery'
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:54
 msgid "Email Queue"
 msgstr "E-Mail-Warteschlange"
 
@@ -562,11 +577,11 @@ msgid "Enter a positive threshold for large donations."
 msgstr "Bitte gib einen positiven Schwellenbetrag für große Spenden ein."
 
 #. Label of the error_message (Text) field in DocType 'Geocoding Job'
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:60
 msgid "Error Message"
 msgstr "Fehlermeldung"
 
-#: verein/public/js/donation_management/donors.js:256
+#: verein/public/js/donation_management/donors.js:269
 msgid "Expand"
 msgstr "Aufklappen"
 
@@ -580,20 +595,20 @@ msgstr "Ausgaben"
 #. Name of a DocType
 #. Label of the experience (Link) field in DocType 'Supporter Experience'
 #. Label of a Sidebar Item
-#: verein/contact_management/doctype/experience/experience.json
-#: verein/contact_management/doctype/supporter_experience/supporter_experience.json
+#: verein/contact_management/doctype/experience/experience.json:61
+#: verein/contact_management/doctype/supporter_experience/supporter_experience.json:20
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:1034
-#: verein/contact_management/sidebar/contact_management/contact_management.json
+#: verein/contact_management/sidebar/contact_management/contact_management.json:39
 msgid "Experience"
 msgstr "Begegnung"
 
 #. Name of a DocType
-#: verein/contact_management/doctype/experience_type/experience_type.json
+#: verein/contact_management/doctype/experience_type/experience_type.json:28
 msgid "Experience Type"
 msgstr "Begegnungstyp"
 
 #. Label of the experiences (Table) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:237
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:395
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:467
 msgid "Experiences"
@@ -604,32 +619,35 @@ msgid "Export Excel"
 msgstr "Excel exportieren"
 
 #. Option for the 'Status' (Select) field in DocType 'Geocoding Job'
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:45
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
 #. Label of the field_label (Data) field in DocType 'Supporter Contact Change
 #. Request Field'
-#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json
+#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json:26
 msgid "Field Label"
 msgstr "Feldbezeichnung"
 
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:106
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:207
+#, python-brace-format
 msgid "Field {0} cannot be changed through this request."
 msgstr "Feld {0} kann über diese Anfrage nicht geändert werden."
 
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:108
+#, python-brace-format
 msgid "Field {0} is listed more than once."
 msgstr "Feld {0} ist mehrfach aufgeführt."
 
 #. Label of the fieldname (Data) field in DocType 'Supporter Contact Change
 #. Request Field'
-#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json
+#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json:19
 msgid "Fieldname"
 msgstr "Feldname"
 
 #: verein/public/js/donation_management/table_controls.js:62
+#, python-brace-format
 msgid "Filter {0}"
 msgstr "{0} filtern"
 
@@ -637,12 +655,12 @@ msgstr "{0} filtern"
 msgid "Find Place"
 msgstr "Ort finden"
 
-#: verein/public/js/donation_management/donors.js:209
+#: verein/public/js/donation_management/donors.js:222
 msgid "First Donation"
 msgstr "Erste Spende"
 
 #. Label of the first_name (Data) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:49
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:20
 #: verein/public/js/donation_management/donors.js:16
 msgid "First Name"
@@ -651,8 +669,8 @@ msgstr "Vorname"
 #. Label of the from_date (Date) field in DocType 'Cost Center Budget'
 #. Label of the from_date (Date) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:37
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:83
 #: verein/public/js/donation_management/cost_center_overview.js:366
 #: verein/public/js/donation_management/filters.js:30
 msgid "From Date"
@@ -663,18 +681,18 @@ msgid "From Date cannot be after To Date."
 msgstr "Das Von-Datum darf nicht nach dem Bis-Datum liegen."
 
 #. Label of the full_name (Data) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:191
 msgid "Full Name"
 msgstr "Vollständiger Name"
 
 #. Label of the gl_entry (Data) field in DocType 'Donation Notification
 #. Delivery'
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:27
 msgid "GL Entry"
 msgstr "Hauptbuchbuchung"
 
 #. Label of the gender (Link) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:61
 msgid "Gender"
 msgstr "Geschlecht"
 
@@ -683,7 +701,7 @@ msgid "Geo Radius Search"
 msgstr "Geo-Umkreissuche"
 
 #. Name of a DocType
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:119
 msgid "Geo Settings"
 msgstr "Geo-Einstellungen"
 
@@ -692,7 +710,7 @@ msgid "Geocoding Error"
 msgstr "Geocoding-Fehler"
 
 #. Name of a DocType
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:68
 msgid "Geocoding Job"
 msgstr "Geocoding-Job"
 
@@ -701,7 +719,7 @@ msgid "Geocoding job has been queued."
 msgstr "Geocoding-Job wurde in die Warteschlange gestellt."
 
 #. Label of the headers (JSON) field in DocType 'Geo Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:80
 msgid "Headers"
 msgstr "Header"
 
@@ -713,7 +731,7 @@ msgid "ID"
 msgstr "ID"
 
 #. Label of the image (Attach Image) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:152
 msgid "Image"
 msgstr "Bild"
 
@@ -730,13 +748,13 @@ msgid "Income - Expense"
 msgstr "Einnahmen - Ausgaben"
 
 #. Option for the 'Contact Status' (Select) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:211
 msgid "Incomplete Address"
 msgstr "Adresse unvollständig"
 
 #. Description of the 'section_break_jvja' (Section Break) field in DocType
 #. 'Geo Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:40
 msgid ""
 "Insert the API URL using Jinja templating language.\n"
 "e.g.: https://map.service.com/get?adr={{ address_line_1 }}, {{ city }}..\n"
@@ -752,16 +770,17 @@ msgid "Invalid notification settings."
 msgstr "Ungültige Benachrichtigungseinstellungen."
 
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:97
+#, python-brace-format
 msgid "Invalid status: {0}"
 msgstr "Ungültiger Status: {0}"
 
 #. Label of the last_digest_date (Date) field in DocType 'Donation Notification
 #. Preferences'
-#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json
+#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json:31
 msgid "Last Digest Date"
 msgstr "Datum der letzten Zusammenfassung"
 
-#: verein/public/js/donation_management/donors.js:213
+#: verein/public/js/donation_management/donors.js:226
 msgid "Last Donation"
 msgstr "Letzte Spende"
 
@@ -770,7 +789,7 @@ msgid "Last Half Year"
 msgstr "Letztes Halbjahr"
 
 #. Label of the last_name (Data) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:55
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:21
 #: verein/public/js/donation_management/donors.js:17
 msgid "Last Name"
@@ -791,17 +810,17 @@ msgstr "Letztes Jahr"
 #. Label of the lat_param (Data) field in DocType 'Geo Settings'
 #. Label of the latitude (Float) field in DocType 'Network'
 #. Label of the latitude (Float) field in DocType 'Supporter'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:36
+#: verein/contact_management/doctype/network/network.json:94
+#: verein/contact_management/doctype/supporter/supporter.json:163
 msgid "Latitude"
 msgstr "Breitengrad"
 
 #. Label of the supporters_section (Section Break) field in DocType
 #. 'Experience'
 #. Label of the supporters_section (Section Break) field in DocType 'Network'
-#: verein/contact_management/doctype/experience/experience.json
-#: verein/contact_management/doctype/network/network.json
+#: verein/contact_management/doctype/experience/experience.json:48
+#: verein/contact_management/doctype/network/network.json:118
 msgid "Linked Supporters"
 msgstr "Verknüpfte Unterstützer"
 
@@ -809,13 +828,14 @@ msgstr "Verknüpfte Unterstützer"
 msgid "Load More"
 msgstr "Mehr laden"
 
-#: verein/public/js/donation_management/donors.js:358
+#: verein/public/js/donation_management/donors.js:371
 msgid "Load More Bookings"
 msgstr "Weitere Buchungen laden"
 
 #: verein/public/js/donation_management/cost_center_bookings.js:162
 #: verein/public/js/donation_management/cost_center_overview.js:158
-#: verein/public/js/donation_management/donors.js:145
+#: verein/public/js/donation_management/donors.js:158
+#: verein/public/js/donation_management/donors.js:611
 msgid "Loading data..."
 msgstr "Daten werden geladen..."
 
@@ -824,7 +844,7 @@ msgstr "Daten werden geladen..."
 msgid "Loading linked supporters..."
 msgstr "Verknüpfte Unterstützer werden geladen..."
 
-#: verein/public/js/donation_management/donors.js:339
+#: verein/public/js/donation_management/donors.js:352
 #: verein/public/js/donation_management/presentation.js:80
 msgid "Loading..."
 msgstr "Wird geladen..."
@@ -832,19 +852,19 @@ msgstr "Wird geladen..."
 #. Label of the lon_param (Data) field in DocType 'Geo Settings'
 #. Label of the longitude (Float) field in DocType 'Network'
 #. Label of the longitude (Float) field in DocType 'Supporter'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:57
+#: verein/contact_management/doctype/network/network.json:104
+#: verein/contact_management/doctype/supporter/supporter.json:173
 msgid "Longitude"
 msgstr "Längengrad"
 
 #. Option for the 'Contact Status' (Select) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:211
 msgid "Mailing Notice"
 msgstr "Versandhinweis"
 
 #. Option for the 'Access Level' (Select) field in DocType 'Cost Center Access'
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:61
 msgid "Manage"
 msgstr "Verwalten"
 
@@ -862,8 +882,8 @@ msgstr "Manuell gesetzter Pin"
 
 #. Label of the geo_map_preview (HTML) field in DocType 'Network'
 #. Label of the geo_map_preview (HTML) field in DocType 'Supporter'
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/network/network.json:113
+#: verein/contact_management/doctype/supporter/supporter.json:182
 msgid "Map"
 msgstr "Karte"
 
@@ -894,11 +914,12 @@ msgstr "Weitere Kriterien"
 #. Label of the experience_name (Data) field in DocType 'Experience'
 #. Label of the type_name (Data) field in DocType 'Experience Type'
 #. Label of the type_name (Data) field in DocType 'Network Type'
-#: verein/contact_management/doctype/experience/experience.json
-#: verein/contact_management/doctype/experience_type/experience_type.json
-#: verein/contact_management/doctype/network_type/network_type.json
+#: verein/contact_management/doctype/experience/experience.json:23
+#: verein/contact_management/doctype/experience_type/experience_type.json:18
+#: verein/contact_management/doctype/network_type/network_type.json:18
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:16
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:42
+#: verein/public/js/donation_management/donors.js:587
 msgid "Name"
 msgstr "Name"
 
@@ -910,38 +931,38 @@ msgstr "Netto"
 #. Name of a DocType
 #. Label of the network (Link) field in DocType 'Supporter Network'
 #. Label of a Sidebar Item
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter_network/supporter_network.json
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:27
+#: verein/contact_management/doctype/network/network.json:131
+#: verein/contact_management/doctype/supporter_network/supporter_network.json:18
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:1027
-#: verein/contact_management/sidebar/contact_management/contact_management.json
+#: verein/contact_management/sidebar/contact_management/contact_management.json:27
 msgid "Network"
 msgstr "Netzwerk"
 
 #. Name of a DocType
 #. Label of the network_type (Data) field in DocType 'Supporter Network'
-#: verein/contact_management/doctype/network_type/network_type.json
-#: verein/contact_management/doctype/supporter_network/supporter_network.json
+#: verein/contact_management/doctype/network_type/network_type.json:28
+#: verein/contact_management/doctype/supporter_network/supporter_network.json:27
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:413
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:475
 msgid "Network Type"
 msgstr "Netzwerktyp"
 
 #. Label of the networks (Table) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:227
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:388
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:463
 msgid "Networks"
 msgstr "Netzwerke"
 
 #. Label of the networks_tab (Tab Break) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:222
 msgid "Networks & Experiences"
 msgstr "Netzwerke & Begegnungen"
 
 #. Label of the notify_new_donor (Check) field in DocType 'Donation
 #. Notification Rule'
-#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json
+#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json:26
 msgid "New Donor"
 msgstr "Neuer Spender"
 
@@ -961,22 +982,23 @@ msgstr "Weiter"
 msgid "No bookings found for the selected filters."
 msgstr "Keine Buchungen für die ausgewählten Filter gefunden."
 
-#: verein/public/js/donation_management/donors.js:569
+#: verein/public/js/donation_management/donors.js:682
 msgid "No contact changes were entered."
 msgstr "Es wurden keine Kontaktänderungen eingetragen."
 
 #: verein/public/js/donation_management/cost_center_bookings.js:86
 #: verein/public/js/donation_management/cost_center_overview.js:60
-#: verein/public/js/donation_management/donors.js:81
+#: verein/public/js/donation_management/donors.js:87
 #: verein/public/js/donation_management/notifications.js:110
 msgid "No cost centers have been shared with you yet."
 msgstr "Es wurden noch keine Kostenstellen für Sie freigegeben."
 
-#: verein/public/js/donation_management/donors.js:348
+#: verein/public/js/donation_management/donors.js:361
 msgid "No donation bookings found."
 msgstr "Keine Spendenbuchungen gefunden."
 
-#: verein/public/js/donation_management/donors.js:230
+#: verein/public/js/donation_management/donors.js:243
+#: verein/public/js/donation_management/donors.js:621
 msgid "No donors found for the selected filters."
 msgstr "Keine Spender für die ausgewählten Filter gefunden."
 
@@ -1011,19 +1033,19 @@ msgstr "Nicht gespeichert"
 
 #. Label of the note (Data) field in DocType 'Supporter Experience'
 #. Label of the note (Data) field in DocType 'Supporter Network'
-#: verein/contact_management/doctype/supporter_experience/supporter_experience.json
-#: verein/contact_management/doctype/supporter_network/supporter_network.json
+#: verein/contact_management/doctype/supporter_experience/supporter_experience.json:47
+#: verein/contact_management/doctype/supporter_network/supporter_network.json:34
 msgid "Note"
 msgstr "Notiz"
 
 #. Label of the notes (Small Text) field in DocType 'Cost Center Budget'
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:55
 msgid "Notes"
 msgstr "Notizen"
 
 #. Label of the rules (Table) field in DocType 'Donation Notification
 #. Preferences'
-#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json
+#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json:25
 msgid "Notification Rules"
 msgstr "Benachrichtigungsregeln"
 
@@ -1032,7 +1054,7 @@ msgid "Notification settings saved."
 msgstr "Benachrichtigungseinstellungen gespeichert."
 
 #. Label of a Sidebar Item
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/donation_management/sidebar/donation_management/donation_management.json:51
 #: verein/public/js/donation_management/notifications.js:21
 msgid "Notifications"
 msgstr "Benachrichtigungen"
@@ -1053,13 +1075,13 @@ msgstr "Nur offene Anfragen können genehmigt werden."
 msgid "Only pending requests can be rejected."
 msgstr "Nur offene Anfragen können abgelehnt werden."
 
-#: verein/public/js/donation_management/donors.js:319
+#: verein/public/js/donation_management/donors.js:332
 msgid "Open Change Request"
 msgstr "Änderungsantrag öffnen"
 
 #. Description of the 'section_break_hirm' (Section Break) field in DocType
 #. 'Geo Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:73
 msgid "Optional: Provide additional header values to be used for the API requests."
 msgstr "Optional: Zusätzliche Header-Werte für API-Anfragen angeben."
 
@@ -1068,10 +1090,10 @@ msgstr "Optional: Zusätzliche Header-Werte für API-Anfragen angeben."
 #. Delivery'
 #. Option for the 'Status' (Select) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
-#: verein/public/js/donation_management/donors.js:309
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:45
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:46
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:117
+#: verein/public/js/donation_management/donors.js:322
 msgid "Pending"
 msgstr "Ausstehend"
 
@@ -1079,18 +1101,20 @@ msgstr "Ausstehend"
 #. Budget'
 #. Label of the period_section (Section Break) field in DocType 'Supporter
 #. Contact Change Request'
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:30
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:77
+#: verein/public/js/donation_management/donors.js:562
 #: verein/public/js/donation_management/filters.js:26
 msgid "Period"
 msgstr "Zeitraum"
 
 #. Label of the phone (Data) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:128
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:19
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:23
 #: verein/public/js/donation_management/donors.js:19
-#: verein/public/js/donation_management/donors.js:538
+#: verein/public/js/donation_management/donors.js:589
+#: verein/public/js/donation_management/donors.js:651
 msgid "Phone"
 msgstr "Telefon"
 
@@ -1118,8 +1142,8 @@ msgstr "Bitte zuerst einen Startpunkt per Ortssuche oder Karten-Pin festlegen."
 
 #. Label of the postal_code (Data) field in DocType 'Network'
 #. Label of the postal_code (Data) field in DocType 'Supporter'
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/network/network.json:68
+#: verein/contact_management/doctype/supporter/supporter.json:113
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:21
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:46
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:26
@@ -1133,7 +1157,7 @@ msgstr "Vorgegebener Startpunkt"
 
 #. Option for the 'Status' (Select) field in DocType 'Donation Notification
 #. Delivery'
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:46
 msgid "Queued"
 msgstr "In der Warteschlange"
 
@@ -1146,7 +1170,7 @@ msgid "Radius (km)"
 msgstr "Radius (km)"
 
 #. Label of a Sidebar Item
-#: verein/contact_management/sidebar/contact_management/contact_management.json
+#: verein/contact_management/sidebar/contact_management/contact_management.json:51
 msgid "Radius Search"
 msgstr "Umkreissuche"
 
@@ -1163,20 +1187,22 @@ msgid "Recipient"
 msgstr "Empfänger"
 
 #: verein/public/js/donation_management/notifications.js:91
+#, python-brace-format
 msgid "Recipient: {0}"
 msgstr "Empfänger: {0}"
 
 #. Label of the reference_doctype (Select) field in DocType 'Geocoding Job'
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:26
 msgid "Reference DocType"
 msgstr "Referenz-DocType"
 
 #: verein/contact_management/doctype/geocoding_job/geocoding_job.py:37
+#, python-brace-format
 msgid "Reference DocType must be one of the following values: {0}"
 msgstr "Referenz-DocType muss einer der folgenden Werte sein: {0}"
 
 #. Label of the reference_name (Dynamic Link) field in DocType 'Geocoding Job'
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:34
 msgid "Reference Name"
 msgstr "Referenzname"
 
@@ -1190,13 +1216,13 @@ msgstr "Anfrage ablehnen"
 
 #. Option for the 'Status' (Select) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
-#: verein/public/js/donation_management/donors.js:311
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:117
+#: verein/public/js/donation_management/donors.js:324
 msgid "Rejected"
 msgstr "Abgelehnt"
 
 #: verein/public/js/donation_management/cost_center_bookings.js:219
-#: verein/public/js/donation_management/donors.js:371
+#: verein/public/js/donation_management/donors.js:384
 msgid "Remarks"
 msgstr "Bemerkungen"
 
@@ -1213,35 +1239,35 @@ msgstr "Unterstützer-Verknüpfung entfernen?"
 
 #. Label of the request_section (Section Break) field in DocType 'Supporter
 #. Contact Change Request'
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:93
 msgid "Request"
 msgstr "Anfrage"
 
-#: verein/public/js/donation_management/donors.js:470
-#: verein/public/js/donation_management/donors.js:494
+#: verein/public/js/donation_management/donors.js:483
+#: verein/public/js/donation_management/donors.js:507
 msgid "Request Change"
 msgstr "Änderung anfragen"
 
 #. Label of the req_interval_ms (Int) field in DocType 'Geo Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:69
 msgid "Request Interval [ms]"
 msgstr "Anfrageintervall [ms]"
 
 #. Label of the requested_by (Link) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:100
 msgid "Requested By"
 msgstr "Angefragt von"
 
 #. Label of the requested_on (Datetime) field in DocType 'Supporter Contact
 #. Change Request'
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:107
 msgid "Requested On"
 msgstr "Angefragt am"
 
 #. Label of the requested_value (Small Text) field in DocType 'Supporter
 #. Contact Change Request Field'
-#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json
+#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json:40
 msgid "Requested Value"
 msgstr "Angefragter Wert"
 
@@ -1251,7 +1277,7 @@ msgstr "Treffer"
 
 #. Label of the result_parameter_section (Section Break) field in DocType 'Geo
 #. Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:48
 msgid "Result Parameter"
 msgstr "Ergebnisparameter"
 
@@ -1264,31 +1290,31 @@ msgstr "Treffer"
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.js:22
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.js:27
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.js:29
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:124
 msgid "Review"
 msgstr "Prüfung"
 
 #. Label of the review_note (Small Text) field in DocType 'Supporter Contact
 #. Change Request'
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.js:74
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:142
 msgid "Review Note"
 msgstr "Prüfnotiz"
 
 #. Label of the reviewed_by (Link) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:129
 msgid "Reviewed By"
 msgstr "Geprüft von"
 
 #. Label of the reviewed_on (Datetime) field in DocType 'Supporter Contact
 #. Change Request'
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:136
 msgid "Reviewed On"
 msgstr "Geprüft am"
 
 #. Label of the salutation (Link) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:67
 msgid "Salutation"
 msgstr "Anrede"
 
@@ -1303,6 +1329,7 @@ msgstr "Speichern"
 
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:421
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:486
+#: verein/public/js/donation_management/donors.js:565
 #: verein/public/js/donation_management/table_controls.js:67
 msgid "Search"
 msgstr "Suche"
@@ -1341,28 +1368,29 @@ msgid "Selected place"
 msgstr "Ausgewählter Ort"
 
 #. Label of a Sidebar Item
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/donation_management/sidebar/donation_management/donation_management.json:63
 msgid "Settings"
 msgstr "Einstellungen"
 
 #: verein/public/js/donation_management/cost_center_overview.js:260
+#, python-brace-format
 msgid "Show or hide {0}"
 msgstr "{0} ein- oder ausblenden"
 
 #. Option for the 'Status' (Select) field in DocType 'Donation Notification
 #. Delivery'
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:46
 msgid "Skipped"
 msgstr "Übersprungen"
 
 #. Description of the 'Result Parameter' (Section Break) field in DocType 'Geo
 #. Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:45
 msgid "Specify the parameter of the API response that holds the responding values. For nested access, use dot notation."
 msgstr "Parameter der API-Antwort angeben, der die Antwortwerte enthält. Für verschachtelten Zugriff Punktnotation verwenden."
 
 #. Label of the spouse (Link) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
+#: verein/contact_management/doctype/supporter/supporter.json:78
 msgid "Spouse"
 msgstr "Ehepartner"
 
@@ -1371,6 +1399,7 @@ msgid "Start Point"
 msgstr "Startpunkt"
 
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:693
+#, python-brace-format
 msgid "Start point: {0} {1}"
 msgstr "Startpunkt: {0} {1}"
 
@@ -1379,15 +1408,15 @@ msgstr "Startpunkt: {0} {1}"
 #. Delivery'
 #. Label of the status (Select) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:44
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:45
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:116
 msgid "Status"
 msgstr "Status"
 
 #. Label of the contact_status_details (Long Text) field in DocType 'Supporter'
-#: verein/contact_management/doctype/supporter/supporter.json
-#: verein/public/js/donation_management/donors.js:551
+#: verein/contact_management/doctype/supporter/supporter.json:216
+#: verein/public/js/donation_management/donors.js:664
 msgid "Status Details"
 msgstr "Statushinweise"
 
@@ -1396,66 +1425,66 @@ msgstr "Statushinweise"
 #. Label of a Sidebar Item
 #. Label of the supporter (Link) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
-#: verein/contact_management/doctype/supporter/supporter.json
-#: verein/contact_management/sidebar/contact_management/contact_management.json
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:27
+#: verein/contact_management/doctype/supporter/supporter.json:257
+#: verein/contact_management/sidebar/contact_management/contact_management.json:15
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:34
 msgid "Supporter"
 msgstr "Unterstützer"
 
 #. Name of a role
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:171
 msgid "Supporter Change Reviewer"
 msgstr "Supporter-Änderungsprüfer"
 
 #. Name of a DocType
 #. Label of a Sidebar Item
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
-#: verein/donation_management/sidebar/donation_management/donation_management.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:150
+#: verein/donation_management/sidebar/donation_management/donation_management.json:98
 msgid "Supporter Contact Change Request"
 msgstr "Supporter-Kontaktänderungsanfrage"
 
 #. Name of a DocType
-#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json
+#: verein/donation_management/doctype/supporter_contact_change_request_field/supporter_contact_change_request_field.json:48
 msgid "Supporter Contact Change Request Field"
 msgstr "Supporter-Kontaktänderungsanfrage-Feld"
 
 #. Name of a DocType
-#: verein/contact_management/doctype/supporter_experience/supporter_experience.json
+#: verein/contact_management/doctype/supporter_experience/supporter_experience.json:56
 msgid "Supporter Experience"
 msgstr "Unterstützer-Begegnung"
 
 #. Label of the review_supporter_display_field (Select) field in DocType
 #. 'Donation Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:33
 msgid "Supporter Field in Contact Change Requests"
 msgstr "Unterstützerfeld in Kontaktänderungsanfragen"
 
 #. Name of a DocType
-#: verein/contact_management/doctype/supporter_network/supporter_network.json
+#: verein/contact_management/doctype/supporter_network/supporter_network.json:43
 msgid "Supporter Network"
 msgstr "Unterstützer-Netzwerk"
 
 #. Label of the linked_supporters_html (HTML) field in DocType 'Experience'
 #. Label of the linked_supporters_html (HTML) field in DocType 'Network'
-#: verein/contact_management/doctype/experience/experience.json
-#: verein/contact_management/doctype/network/network.json
+#: verein/contact_management/doctype/experience/experience.json:53
+#: verein/contact_management/doctype/network/network.json:123
 msgid "Supporters"
 msgstr "Unterstützer"
 
 #. Name of a role
-#: verein/contact_management/doctype/experience/experience.json
-#: verein/contact_management/doctype/experience_type/experience_type.json
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
-#: verein/contact_management/doctype/geocoding_job/geocoding_job.json
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/network_type/network_type.json
-#: verein/contact_management/doctype/supporter/supporter.json
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
-#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
-#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/contact_management/doctype/experience/experience.json:73
+#: verein/contact_management/doctype/experience_type/experience_type.json:40
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:128
+#: verein/contact_management/doctype/geocoding_job/geocoding_job.json:79
+#: verein/contact_management/doctype/network/network.json:143
+#: verein/contact_management/doctype/network_type/network_type.json:40
+#: verein/contact_management/doctype/supporter/supporter.json:268
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:81
+#: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:74
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:50
+#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json:44
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:161
 msgid "System Manager"
 msgstr "System Manager"
 
@@ -1471,7 +1500,7 @@ msgstr "Die Spendenzusammenfassung konnte nicht in die E-Mail-Warteschlange aufg
 
 #. Description of the 'Supporter Field in Contact Change Requests' (Select)
 #. field in DocType 'Donation Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:30
 msgid "The selected field is visible to everyone who can read the contact change request."
 msgstr "Alle Personen mit Lesezugriff auf die Kontaktänderungsanfrage sehen das ausgewählte Feld."
 
@@ -1485,28 +1514,29 @@ msgstr "Der Supporter hat für diese Kostenstelle im ausgewählten Zeitraum kein
 
 #. Description of the 'Request Interval [ms]' (Int) field in DocType 'Geo
 #. Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:66
 msgid "The time interval to wait between API requests. (in milliseconds)"
 msgstr "Zeitintervall zwischen API-Anfragen (in Millisekunden)"
 
 #. Label of the threshold (Currency) field in DocType 'Donation Notification
 #. Rule'
-#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json
+#: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json:38
 msgid "Threshold"
 msgstr "Schwellenbetrag"
 
 #: verein/public/js/donation_management/notifications.js:138
+#, python-brace-format
 msgid "Threshold ({0})"
 msgstr "Schwellenbetrag ({0})"
 
 #. Label of the network_name (Data) field in DocType 'Network'
-#: verein/contact_management/doctype/network/network.json
+#: verein/contact_management/doctype/network/network.json:32
 msgid "Title"
 msgstr "Titel"
 
 #. Label of the to_date (Date) field in DocType 'Supporter Contact Change
 #. Request'
-#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json
+#: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:88
 #: verein/public/js/donation_management/filters.js:31
 msgid "To Date"
 msgstr "Bis-Datum"
@@ -1514,19 +1544,20 @@ msgstr "Bis-Datum"
 #. Label of the type (Link) field in DocType 'Experience'
 #. Label of the type (Link) field in DocType 'Network'
 #. Label of the type (Data) field in DocType 'Supporter Experience'
-#: verein/contact_management/doctype/experience/experience.json
-#: verein/contact_management/doctype/network/network.json
-#: verein/contact_management/doctype/supporter_experience/supporter_experience.json
+#: verein/contact_management/doctype/experience/experience.json:35
+#: verein/contact_management/doctype/network/network.json:46
+#: verein/contact_management/doctype/supporter_experience/supporter_experience.json:30
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:44
 msgid "Type"
 msgstr "Typ"
 
 #. Label of the url (Small Text) field in DocType 'Geo Settings'
-#: verein/contact_management/doctype/geo_settings/geo_settings.json
+#: verein/contact_management/doctype/geo_settings/geo_settings.json:29
 msgid "URL"
 msgstr "URL"
 
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:158
+#, python-brace-format
 msgid "Unsupported search doctype: {0}"
 msgstr "Nicht unterstützter Such-DocType: {0}"
 
@@ -1534,14 +1565,14 @@ msgstr "Nicht unterstützter Such-DocType: {0}"
 #. Label of the user (Link) field in DocType 'Donation Notification Delivery'
 #. Label of the user (Link) field in DocType 'Donation Notification
 #. Preferences'
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
-#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json
-#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:21
+#: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:19
+#: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json:16
 msgid "User"
 msgstr "Benutzer"
 
 #. Option for the 'Access Level' (Select) field in DocType 'Cost Center Access'
-#: verein/donation_management/doctype/cost_center_access/cost_center_access.json
+#: verein/donation_management/doctype/cost_center_access/cost_center_access.json:61
 msgid "View"
 msgstr "Ansehen"
 
@@ -1579,13 +1610,16 @@ msgid "current"
 msgstr "aktuell"
 
 #: verein/contact_management/doctype/supporter/supporter.py:122
+#, python-brace-format
 msgid "{0} is already linked to {1}."
 msgstr "{0} ist bereits mit {1} verknüpft."
 
 #: verein/contact_management/doctype/supporter/supporter.py:102
+#, python-brace-format
 msgid "{0} may only be linked once: {1}"
 msgstr "{0} darf nur einmal verknüpft werden: {1}"
 
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:927
+#, python-brace-format
 msgid "{0} results"
 msgstr "{0} Treffer"
