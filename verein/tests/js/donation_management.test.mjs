@@ -162,6 +162,37 @@ test("restores a shared selection without intermediate requests", async () => {
   assert.equal(invalidations(), 0);
 });
 
+test("shared page filters discard a stored booking type", async () => {
+  sessionStorage.setItem(KEY, JSON.stringify({ booking_type: "Dauerauftrag" }));
+  const { component } = filters();
+  await component.refresh();
+  assert.ok(component.controls.every((control) => control.df.fieldname !== "booking_type"));
+  assert.equal(Object.hasOwn(component.get_values(), "booking_type"), false);
+  assert.equal(Object.hasOwn(JSON.parse(sessionStorage.getItem(KEY)), "booking_type"), false);
+});
+
+test("type column uses a collapsed select filter and clears removed options", () => {
+  const table = new DonationTableControls({
+    shell: element(), id: "bookings", fields: { booking_type: { type: "Select" } },
+  });
+  const html = table.render_column_header(null, "Type", "booking_type");
+  assert.match(html, /aria-expanded="false"/);
+  assert.match(html, /<select [^>]+ hidden>/);
+  assert.doesNotMatch(html, /sort-button/);
+  table.filters.booking_type = "type:Dauerauftrag";
+  assert.deepEqual(table.get_booking_type_filter(), {booking_type: "Dauerauftrag"});
+  assert.equal(table.set_booking_type_options(["Dauerauftrag"]), true);
+  assert.equal(table.set_booking_type_options([]), false);
+  assert.equal(table.filters.booking_type, "");
+  assert.deepEqual(table.get_booking_type_filter(), {});
+  table.filters.booking_type = "without_type";
+  assert.equal(table.set_booking_type_options([]), true);
+  assert.deepEqual(table.get_booking_type_filter(), {without_booking_type: true});
+  table.filters.booking_type = "type:without_type";
+  assert.equal(table.set_booking_type_options(["without_type"]), true);
+  assert.deepEqual(table.get_booking_type_filter(), {booking_type: "without_type"});
+});
+
 test("invalid selections and incomplete Custom dates use the six-month default", async () => {
   sessionStorage.setItem(
     KEY,
@@ -311,7 +342,7 @@ for (const [Page, load, generation, resultField] of [
         get_period_label: () => "01.01.-08.09.",
         cancel_pending() {},
       },
-      tableControls: { filters: {}, sort: null, cancel_pending() {} },
+      tableControls: { filters: {}, sort: null, cancel_pending() {}, get_booking_type_filter() { return {}; }, set_booking_type_options() { return true; } },
       loadMore: { $row: element(), $button: element(), set_loading() {} },
       $addressListButton: element(),
       sync_booking_filter_context() {},

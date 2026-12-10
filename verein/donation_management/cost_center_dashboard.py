@@ -9,6 +9,7 @@ from erpnext.accounts.utils import get_fiscal_year
 from frappe import _
 from frappe.utils import add_months, cint, cstr, flt, get_first_day, get_last_day, getdate, today
 
+from verein.donation_management.booking_types import get_booking_types
 from verein.donation_management.permissions import (
 	can_manage_all_budgets,
 	get_accessible_cost_center_names,
@@ -51,6 +52,12 @@ def get_accessible_cost_centers() -> list[dict[str, Any]]:
 		row["can_manage_budget"] = can_manage_all or row.name in manageable_names
 
 	return rows
+
+
+@frappe.whitelist()
+def get_filter_options():
+	cost_centers = get_accessible_cost_centers()
+	return {"cost_centers": cost_centers, "booking_types": list(get_booking_types()) if cost_centers else []}
 
 
 @frappe.whitelist()

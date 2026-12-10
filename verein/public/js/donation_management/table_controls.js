@@ -1,5 +1,8 @@
 import { escape_html, escape_attr, get_icon } from "./presentation.js";
 
+const WITHOUT_TYPE = "without_type";
+const TYPE_PREFIX = "type:";
+
 export class DonationTableControls {
 	constructor({ shell, id, fields, on_invalidate, on_change }) {
 		this.$tableShell = shell;
@@ -46,6 +49,25 @@ export class DonationTableControls {
 		);
 	}
 
+	set_booking_type_options(labels) {
+		const options = [
+			{ value: WITHOUT_TYPE, label: __("Without Type") },
+			...labels.map((label) => ({ value: TYPE_PREFIX + label, label })),
+		];
+		this.set_options("booking_type", options, __("All Types"));
+		if (this.filters.booking_type && !options.some((row) => row.value === this.filters.booking_type)) {
+			this.filters.booking_type = "";
+			return false;
+		}
+		return true;
+	}
+
+	get_booking_type_filter() {
+		const value = this.filters.booking_type;
+		if (value === WITHOUT_TYPE) return { without_booking_type: true };
+		return value ? { booking_type: value.slice(TYPE_PREFIX.length) } : {};
+	}
+
 	cancel_pending() {
 		clearTimeout(this.columnFilterTimeout);
 		this.columnFilterTimeout = null;
@@ -67,7 +89,7 @@ export class DonationTableControls {
 						__("Search")
 				  )}" hidden>`;
 		return `<div class="column-heading">
-			${this.render_sort_header(sortField, label)}
+			${sortField ? this.render_sort_header(sortField, label) : escape_html(label)}
 			<button type="button" class="btn btn-xs column-filter-toggle" data-filter-field="${filterField}" aria-label="${filterLabel}" title="${filterLabel}" aria-controls="${id}" aria-expanded="false">
 				${get_icon("filter")}
 			</button>

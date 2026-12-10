@@ -7,6 +7,13 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, now_datetime
 
+from verein.donation_management.booking_types import (
+	BookingTypeRule,
+	booking_type_columns,
+	booking_type_filter,
+	get_booking_types,
+	set_booking_labels,
+)
 from verein.donation_management.cost_center_dashboard import normalize_period
 from verein.donation_management.doctype.supporter_contact_change_request.supporter_contact_change_request import (
 	ALLOWED_CHANGE_FIELDS,
@@ -29,6 +36,8 @@ def get_donors(
 	limit: int | str = DEFAULT_PAGE_LENGTH,
 	order_by: str | None = "amount",
 	order_direction: str | None = "desc",
+	booking_type: str | None = None,
+	without_booking_type: bool = False,
 ) -> dict[str, Any]:
 	if not has_cost_center_access(cost_center):
 		frappe.throw(_("You are not allowed to access this cost center."))
@@ -41,8 +50,10 @@ def get_donors(
 	limit_start = max(cint(limit_start), 0)
 	limit = min(max(cint(limit or DEFAULT_PAGE_LENGTH), 1), MAX_PAGE_LENGTH)
 	order_clause = get_order_clause(order_by, order_direction)
+	rules = get_booking_types()
 	rows, summary = get_donor_rows_and_summary(
-		cost_centers, from_date, to_date, search, limit_start, limit + 1, order_clause
+		cost_centers, from_date, to_date, search, limit_start, limit + 1, order_clause, booking_type,
+		without_booking_type=without_booking_type, rules=rules,
 	)
 	has_more = len(rows) > limit
 	rows = rows[:limit]
@@ -59,6 +70,7 @@ def get_donors(
 		"has_more": has_more,
 		"next_limit_start": limit_start + len(rows),
 		"summary": summary,
+		"booking_type_options": list(rules),
 		"donors": rows,
 	}
 
@@ -105,12 +117,21 @@ def get_donor_rows_and_summary(
 	limit_start: int,
 	limit: int,
 	order_clause: str,
+	booking_type: str | None = None,
+	without_booking_type: bool = False,
+	*,
+	rules: dict[str, BookingTypeRule],
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
 	conditions, supporter_conditions, values = get_donor_conditions(cost_centers, from_date, to_date, search)
+	conditions += " and " + booking_type_filter(rules, booking_type, values, without_booking_type=without_booking_type)
+	# A donor shows a type when at least one of the included bookings matches.
+	type_flags = "".join(f"max({rule.predicate(values)}) as {rule.key}, " for rule in rules.values())
+	type_columns = "".join(f"donor_totals.{rule.key}, " for rule in rules.values())
 	rows = frappe.db.sql(
 		f"""
 		with donor_totals as (
 			select
+				{type_flags}
 				`tabGL Entry`.`supporter`,
 				sum(`tabGL Entry`.`credit` - `tabGL Entry`.`debit`) as amount,
 				count(`tabGL Entry`.`name`) as booking_count,
@@ -123,6 +144,7 @@ def get_donor_rows_and_summary(
 			having amount > 0
 		), donor_rows as (
 			select
+				{type_columns}
 				`tabSupporter`.`name`,
 				`tabSupporter`.`full_name`,
 				`tabSupporter`.`status`,
@@ -156,7 +178,8 @@ def get_donor_rows_and_summary(
 	)
 	summary = get_summary_from_donor_rows(rows)
 	if not rows and limit_start:
-		summary = get_donor_summary(cost_centers, from_date, to_date, search)
+		summary = get_donor_summary(conditions, supporter_conditions, values)
+	set_booking_labels(rows, rules)
 	status_colors = {state.title: state.color for state in frappe.get_meta("Supporter").states}
 	for row in rows:
 		row["status_color"] = status_colors.get(row.status) if row.status else None
@@ -173,13 +196,7 @@ def get_summary_from_donor_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
 	return {"donor_count": cint(rows[0].donor_count), "amount": flt(rows[0].summary_amount)}
 
 
-def get_donor_summary(
-	cost_centers: list[str],
-	from_date: date,
-	to_date: date,
-	search: str | None,
-) -> dict[str, Any]:
-	conditions, supporter_conditions, values = get_donor_conditions(cost_centers, from_date, to_date, search)
+def get_donor_summary(conditions: str, supporter_conditions: str, values: dict[str, Any]) -> dict[str, Any]:
 	row = frappe.db.sql(
 		f"""
 		with donor_totals as (
@@ -258,6 +275,8 @@ def get_donor_bookings(
 	to_date: str | date | None = None,
 	limit_start: int | str = 0,
 	limit: int | str = DEFAULT_BOOKING_PAGE_LENGTH,
+	booking_type: str | None = None,
+	without_booking_type: bool = False,
 ) -> dict[str, Any]:
 	if not has_cost_center_access(cost_center):
 		frappe.throw(_("You are not allowed to access this cost center."))
@@ -269,7 +288,10 @@ def get_donor_bookings(
 
 	limit_start = max(cint(limit_start), 0)
 	limit = min(max(cint(limit or DEFAULT_BOOKING_PAGE_LENGTH), 1), MAX_PAGE_LENGTH)
-	rows = get_donor_booking_rows(supporter, cost_centers, from_date, to_date, limit_start, limit + 1)
+	rows = get_donor_booking_rows(
+		supporter, cost_centers, from_date, to_date, limit_start, limit + 1, booking_type,
+		without_booking_type=without_booking_type,
+	)
 	has_more = len(rows) > limit
 	rows = rows[:limit]
 
@@ -293,10 +315,17 @@ def get_donor_booking_rows(
 	to_date: date,
 	limit_start: int,
 	limit: int,
+	booking_type: str | None = None,
+	without_booking_type: bool = False,
 ) -> list[dict[str, Any]]:
+	rules = get_booking_types()
+	values = {}
+	condition = booking_type_filter(rules, booking_type, values, without_booking_type=without_booking_type)
+	columns = booking_type_columns(rules, values)
 	rows = frappe.db.sql(
-		"""
+		f"""
 		select
+			{columns}
 			`tabGL Entry`.`name`,
 			`tabGL Entry`.`posting_date`,
 			`tabGL Entry`.`cost_center`,
@@ -316,6 +345,7 @@ def get_donor_booking_rows(
 			and `tabGL Entry`.`cost_center` in %(cost_centers)s
 			and `tabGL Entry`.`posting_date` between %(from_date)s and %(to_date)s
 			and `tabAccount`.`root_type` = 'Income'
+			and {condition}
 		order by
 			`tabGL Entry`.`posting_date` desc,
 			`tabGL Entry`.`creation` desc,
@@ -323,6 +353,7 @@ def get_donor_booking_rows(
 		limit %(limit)s offset %(limit_start)s
 		""",
 		{
+			**values,
 			"supporter": supporter,
 			"cost_centers": tuple(cost_centers),
 			"from_date": from_date,
@@ -332,6 +363,7 @@ def get_donor_booking_rows(
 		},
 		as_dict=True,
 	)
+	set_booking_labels(rows, rules)
 	for row in rows:
 		row["amount"] = flt(row.amount)
 	return rows

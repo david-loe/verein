@@ -1,0 +1,52 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-10 13:31:50.873670",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "type_label",
+  "gl_field",
+  "match_values"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_label",
+   "fieldtype": "Data",
+   "label": "Booking Type",
+   "columns": 3,
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "gl_field",
+   "fieldtype": "Select",
+   "label": "GL Entry Field",
+   "columns": 4,
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "match_values",
+   "fieldtype": "Small Text",
+   "label": "Matching Values",
+   "description": "Enter one value per line.",
+   "columns": 3,
+   "in_list_view": 1,
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-10 13:31:50.873670",
+ "modified_by": "Administrator",
+ "module": "Donation Management",
+ "name": "Donation Booking Type Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

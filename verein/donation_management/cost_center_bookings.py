@@ -7,6 +7,13 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
+from verein.donation_management.booking_types import (
+	BookingTypeRule,
+	booking_type_columns,
+	booking_type_filter,
+	get_booking_types,
+	set_booking_labels,
+)
 from verein.donation_management.cost_center_dashboard import normalize_period
 from verein.donation_management.permissions import get_descendant_cost_centers, has_cost_center_access
 
@@ -25,6 +32,8 @@ def get_booking_entries(
 	order_direction: str | None = "desc",
 	remarks: str | None = None,
 	account: str | None = None,
+	booking_type: str | None = None,
+	without_booking_type: bool = False,
 ) -> dict[str, Any]:
 	if not has_cost_center_access(cost_center):
 		frappe.throw(_("You are not allowed to access this cost center."))
@@ -38,8 +47,10 @@ def get_booking_entries(
 	limit = min(max(int(limit or DEFAULT_PAGE_LENGTH), 1), MAX_PAGE_LENGTH)
 	order_clause = get_order_clause(order_by, order_direction)
 
+	rules = get_booking_types()
 	rows, summary = get_booking_rows_and_summary(
-		cost_centers, from_date, to_date, limit_start, limit + 1, order_clause, remarks, account
+		cost_centers, from_date, to_date, limit_start, limit + 1, order_clause, remarks, account, booking_type,
+		without_booking_type=without_booking_type, rules=rules,
 	)
 	has_more = len(rows) > limit
 	rows = rows[:limit]
@@ -53,6 +64,7 @@ def get_booking_entries(
 		"has_more": has_more,
 		"next_limit_start": limit_start + len(rows),
 		"summary": summary,
+		"booking_type_options": list(rules),
 		"entries": rows,
 		"account_options": get_booking_account_options(cost_centers, from_date, to_date),
 	}
@@ -67,15 +79,22 @@ def get_booking_rows_and_summary(
 	order_clause: str,
 	remarks: str | None = None,
 	account: str | None = None,
+	booking_type: str | None = None,
+	without_booking_type: bool = False,
+	*,
+	rules: dict[str, BookingTypeRule],
 ) -> tuple[list[dict[str, Any]], dict[str, float]]:
 	if not cost_centers:
 		return [], empty_booking_summary()
 
 	conditions, values = get_booking_conditions(cost_centers, from_date, to_date, remarks, account)
+	conditions += " and " + booking_type_filter(rules, booking_type, values, without_booking_type=without_booking_type)
+	columns = booking_type_columns(rules, values)
 	rows = frappe.db.sql(
 		f"""
 		with booking_rows as (
 			select
+				{columns}
 				`tabGL Entry`.`name`,
 				`tabGL Entry`.`posting_date`,
 				`tabGL Entry`.`creation`,
@@ -108,23 +127,8 @@ def get_booking_rows_and_summary(
 			from booking_rows
 		)
 		select
-			`booking_rows_with_summary`.`name`,
-			`booking_rows_with_summary`.`posting_date`,
-			`booking_rows_with_summary`.`cost_center`,
-			`tabCost Center`.`cost_center_name`,
-			`booking_rows_with_summary`.`account`,
-			`booking_rows_with_summary`.`account_name`,
-			`booking_rows_with_summary`.`root_type`,
-			`booking_rows_with_summary`.`voucher_type`,
-			`booking_rows_with_summary`.`voucher_no`,
-			`booking_rows_with_summary`.`remarks`,
-			`booking_rows_with_summary`.`debit`,
-			`booking_rows_with_summary`.`credit`,
-			`booking_rows_with_summary`.`income`,
-			`booking_rows_with_summary`.`expense`,
-			`booking_rows_with_summary`.`net`,
-			`booking_rows_with_summary`.`summary_income`,
-			`booking_rows_with_summary`.`summary_expense`
+			`booking_rows_with_summary`.*,
+			`tabCost Center`.`cost_center_name`
 		from booking_rows_with_summary
 		left join `tabCost Center`
 			on `tabCost Center`.`name` = `booking_rows_with_summary`.`cost_center`
@@ -137,11 +141,13 @@ def get_booking_rows_and_summary(
 
 	summary = get_summary_from_booking_rows(rows)
 	if not rows and limit_start:
-		summary = get_booking_summary(cost_centers, from_date, to_date, remarks, account)
+		summary = get_booking_summary(conditions, values)
+	set_booking_labels(rows, rules)
 	for row in rows:
 		row["income"] = flt(row.income)
 		row["expense"] = flt(row.expense)
 		row["net"] = flt(row.net)
+		row.pop("creation")
 		row.pop("summary_income", None)
 		row.pop("summary_expense", None)
 
@@ -181,17 +187,7 @@ def get_order_clause(order_by: str | None, order_direction: str | None) -> str:
 	)
 
 
-def get_booking_summary(
-	cost_centers: list[str],
-	from_date: date,
-	to_date: date,
-	remarks: str | None = None,
-	account: str | None = None,
-) -> dict[str, float]:
-	if not cost_centers:
-		return empty_booking_summary()
-
-	conditions, values = get_booking_conditions(cost_centers, from_date, to_date, remarks, account)
+def get_booking_summary(conditions: str, values: dict[str, Any]) -> dict[str, float]:
 	row = frappe.db.sql(
 		f"""
 		select

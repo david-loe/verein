@@ -1,5 +1,11 @@
 frappe.ui.form.on("Donation Management Settings", {
 	refresh(frm) {
+		const glFields = frm.doc.__onload?.booking_type_fields;
+		if (glFields) {
+			frm.fields_dict.booking_types.grid.update_docfield_property(
+				"gl_field", "options", ["", ...glFields].join("\n")
+			);
+		}
 		const fields = frm.doc.__onload?.review_supporter_display_fields;
 		if (!fields) return;
 

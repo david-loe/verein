@@ -3,6 +3,7 @@ import { DonationTableHeader } from "./table_header.js";
 import {
 	escape_html,
 	escape_attr,
+	render_booking_types,
 	format_money,
 	render_kpis,
 	dispose_kpi_tooltips,
@@ -48,7 +49,7 @@ export class CostCenterBookingsPage {
 		this.tableControls = new DonationTableControls({
 			shell: this.$tableShell,
 			id: "cost-center-bookings",
-			fields: { remarks: { type: "Data" }, account: { type: "Select" } },
+			fields: { remarks: { type: "Data" }, account: { type: "Select" }, booking_type: { type: "Select" } },
 			on_invalidate: () => {
 				this.filters.cancel_pending();
 				this.invalidate_requests();
@@ -116,6 +117,7 @@ export class CostCenterBookingsPage {
 					cost_center: costCenter,
 					from_date: this.filters.fromDateControl.get_value(),
 					to_date: this.filters.toDateControl.get_value(),
+					...this.tableControls.get_booking_type_filter(),
 					limit_start: reset ? 0 : this.nextLimitStart,
 					limit: BOOKING_PAGE_LENGTH,
 					remarks: this.tableControls.filters.remarks,
@@ -137,6 +139,10 @@ export class CostCenterBookingsPage {
 			) {
 				this.tableControls.filters.account = "";
 				this.sync_column_filters();
+				await this.load_bookings(true);
+				return;
+			}
+			if (!this.tableControls.set_booking_type_options(data.booking_type_options || [])) {
 				await this.load_bookings(true);
 				return;
 			}
@@ -169,7 +175,7 @@ export class CostCenterBookingsPage {
 		this.$tableShell.show();
 		this.render_table();
 		this.$tableBody.html(
-			`<tr><td colspan="4" class="table-empty-state">${escape_html(message)}</td></tr>`
+			`<tr><td colspan="5" class="table-empty-state">${escape_html(message)}</td></tr>`
 		);
 	}
 
@@ -215,7 +221,8 @@ export class CostCenterBookingsPage {
 				<thead>
 					<tr>
 						<th class="date-cell">${this.tableControls.render_sort_header("posting_date", __("Date"))}</th>
-						<th class="amount-cell">${this.tableControls.render_sort_header("net", __("Donation Amount"))}</th>
+						<th class="amount-cell">${this.tableControls.render_sort_header("net", __("Amount"))}</th>
+						<th scope="col" class="booking-type-cell">${this.tableControls.render_column_header(null, __("Type"), "booking_type")}</th>
 						<th>${this.tableControls.render_column_header("remarks", __("Remarks"), "remarks")}</th>
 						<th>${this.tableControls.render_column_header("account", __("Account"), "account")}</th>
 					</tr>
@@ -229,7 +236,7 @@ export class CostCenterBookingsPage {
 
 		this.$tableBody.html(
 			rows ||
-				`<tr><td colspan="4" class="table-empty-state">${__(
+				`<tr><td colspan="5" class="table-empty-state">${__(
 					"No bookings found for the selected filters."
 				)}</td></tr>`
 		);
@@ -240,6 +247,7 @@ export class CostCenterBookingsPage {
 			<tr>
 				<td class="date-cell">${frappe.datetime.str_to_user(row.posting_date)}</td>
 				<td class="amount-cell">${format_money(row.net)}</td>
+				<td class="booking-type-cell">${render_booking_types(row.booking_types)}</td>
 				<td class="remarks-cell" title="${escape_attr(row.remarks || "")}">${escape_html(
 			row.remarks || ""
 		)}</td>

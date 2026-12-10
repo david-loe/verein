@@ -7,7 +7,8 @@
  "field_order": [
   "allow_group_cost_centers",
   "cost_center_display",
-  "review_supporter_display_field"
+  "review_supporter_display_field",
+  "booking_types"
  ],
  "fields": [
   {
@@ -33,12 +34,20 @@
    "label": "Supporter Field in Contact Change Requests",
    "permlevel": 1,
    "sort_options": 0
+  },
+  {
+   "fieldname": "booking_types",
+   "fieldtype": "Table",
+   "label": "Booking Types",
+   "options": "Donation Booking Type Rule",
+   "permlevel": 1,
+   "description": "A booking shows every type whose GL Entry field matches one of the listed values."
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-25 15:38:37.000000",
+ "modified": "2026-12-10 13:31:50.873670",
  "modified_by": "Administrator",
  "module": "Donation Management",
  "name": "Donation Management Settings",

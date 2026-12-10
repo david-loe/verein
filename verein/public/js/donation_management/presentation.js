@@ -6,6 +6,12 @@ export function escape_attr(value) {
 	return escape_html(value).replace(/"/g, "&quot;");
 }
 
+export function render_booking_types(labels = []) {
+	return labels
+		.map((label) => `<span class="badge badge-secondary d-block mt-1">${escape_html(label)}</span>`)
+		.join("");
+}
+
 export function format_money(value) {
 	return format_currency(flt(value || 0));
 }

@@ -3,6 +3,7 @@ import { DonationTableHeader } from "./table_header.js";
 import {
 	escape_html,
 	escape_attr,
+	render_booking_types,
 	format_money,
 	get_icon,
 	render_kpis,
@@ -67,7 +68,7 @@ export class DonorsPage {
 		this.tableControls = new DonationTableControls({
 			shell: this.$tableShell,
 			id: "donors-page",
-			fields: { search: { type: "Data" } },
+			fields: { search: { type: "Data" }, booking_type: { type: "Select" } },
 			on_invalidate: () => {
 				this.filters.cancel_pending();
 				this.invalidate_requests();
@@ -95,6 +96,7 @@ export class DonorsPage {
 			cost_center: this.filters.costCenterControl.get_value(),
 			from_date: this.filters.fromDateControl.get_value(),
 			to_date: this.filters.toDateControl.get_value(),
+			...this.tableControls.get_booking_type_filter(),
 			search: this.tableControls.filters.search,
 			order_by: this.tableControls.sort?.field || "amount",
 			order_direction: this.tableControls.sort?.direction || "desc",
@@ -136,6 +138,10 @@ export class DonorsPage {
 			if (requestGeneration !== this.donorRequestGeneration) {
 				return;
 			}
+			if (!this.tableControls.set_booking_type_options(data.booking_type_options || [])) {
+				await this.load_donors(true);
+				return;
+			}
 			this.summary = data.summary || {};
 			this.kpiPeriodLabel = this.filters.get_period_label(data);
 			this.hasMore = Boolean(data.has_more);
@@ -165,7 +171,7 @@ export class DonorsPage {
 		this.$tableShell.show();
 		this.render_table();
 		this.$tableBody.html(
-			`<tr><td colspan="7" class="table-empty-state">${escape_html(message)}</td></tr>`
+			`<tr><td colspan="8" class="table-empty-state">${escape_html(message)}</td></tr>`
 		);
 	}
 
@@ -217,6 +223,7 @@ export class DonorsPage {
 							"booking_count",
 							__("Bookings")
 						)}</th>
+						<th scope="col" class="booking-type-cell">${this.tableControls.render_column_header(null, __("Type"), "booking_type")}</th>
 						<th class="date-cell">${this.tableControls.render_sort_header(
 							"first_donation_date",
 							__("First Donation")
@@ -240,7 +247,7 @@ export class DonorsPage {
 
 		this.$tableBody.html(
 			rows ||
-				`<tr><td colspan="7" class="table-empty-state">${__(
+				`<tr><td colspan="8" class="table-empty-state">${__(
 					"No donors found for the selected filters."
 				)}</td></tr>`
 		);
@@ -286,6 +293,7 @@ export class DonorsPage {
 				</td>
 				<td class="amount-cell">${format_money(row.amount)}</td>
 				<td class="count-cell">${escape_html(String(row.booking_count || 0))}</td>
+				<td class="booking-type-cell">${render_booking_types(row.booking_types)}</td>
 				<td class="date-cell">${
 					row.first_donation_date
 						? frappe.datetime.str_to_user(row.first_donation_date)
@@ -337,7 +345,7 @@ export class DonorsPage {
 	render_donor_bookings_row(row) {
 		return `
 			<tr class="donor-bookings-row" data-donor-name="${escape_attr(row.name)}">
-				<td colspan="7">
+				<td colspan="8">
 					<div class="donor-bookings-shell">
 						${this.render_donor_bookings_content(row.name)}
 					</div>
@@ -380,6 +388,7 @@ export class DonorsPage {
 						<tr>
 							<th class="date-cell">${escape_html(__("Date"))}</th>
 							<th class="amount-cell">${escape_html(__("Donation Amount"))}</th>
+							<th scope="col" class="booking-type-cell">${escape_html(__("Type"))}</th>
 							<th>${escape_html(__("Account"))}</th>
 							<th>${escape_html(__("Remarks"))}</th>
 						</tr>
@@ -396,6 +405,7 @@ export class DonorsPage {
 			<tr>
 				<td class="date-cell">${frappe.datetime.str_to_user(booking.posting_date)}</td>
 				<td class="amount-cell">${format_money(booking.amount)}</td>
+				<td class="booking-type-cell">${render_booking_types(booking.booking_types)}</td>
 				<td>${escape_html(booking.account_name || booking.account)}</td>
 				<td class="booking-remarks-cell" title="${escape_attr(booking.remarks || "")}">${escape_html(
 			booking.remarks || ""
@@ -450,6 +460,7 @@ export class DonorsPage {
 					cost_center: this.filters.costCenterControl.get_value(),
 					from_date: this.filters.fromDateControl.get_value(),
 					to_date: this.filters.toDateControl.get_value(),
+					...this.tableControls.get_booking_type_filter(),
 					limit_start: reset ? 0 : existing.nextLimitStart,
 					limit: DONOR_BOOKING_PAGE_LENGTH,
 				},
@@ -561,6 +572,8 @@ export class DonorsPage {
 			const to = frappe.datetime.str_to_user(period.to_date);
 			parts.push(`${__("Period")}: ${from === to ? from : `${from} – ${to}`}`);
 		}
+		if (query.without_booking_type) parts.push(__("Without Type"));
+		if (query.booking_type) parts.push(`${__("Type")}: ${query.booking_type}`);
 		if (query.search?.trim()) {
 			parts.push(`${__("Search")}: ${query.search.trim()}`);
 		}

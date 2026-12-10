@@ -210,6 +210,11 @@
 	min-width: 0.75rem;
 }
 
+.donation-list-page .booking-type-cell {
+	width: 1px;
+	white-space: nowrap;
+}
+
 .donation-list-page .column-heading {
 	display: flex;
 	align-items: center;
@@ -229,9 +234,21 @@
 
 .donation-list-page .column-filter-input {
 	margin-top: 8px;
+	font-weight: normal;
+}
+
+.donation-list-page input.column-filter-input {
 	min-width: 160px;
 	width: 100%;
-	font-weight: normal;
+}
+
+.donation-list-page select.column-filter-input {
+	width: max-content;
+	min-width: 0;
+	max-width: calc(100vw - 3rem);
+	appearance: auto;
+	height: auto;
+	padding: 2px 4px;
 }
 
 .donation-management {

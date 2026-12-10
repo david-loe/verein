@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Verein VERSION\n"
 "Report-Msgid-Bugs-To: kontakt@david-loe.de\n"
-"POT-Creation-Date: 2026-11-30 09:29+0000\n"
-"PO-Revision-Date: 2026-11-30 09:29+0000\n"
+"POT-Creation-Date: 2026-12-10 15:02+0000\n"
+"PO-Revision-Date: 2026-12-10 15:02+0000\n"
 "Last-Translator: kontakt@david-loe.de\n"
 "Language-Team: kontakt@david-loe.de\n"
 "MIME-Version: 1.0\n"
@@ -18,6 +18,12 @@ msgstr ""
 
 #: verein/donation_management/doctype/cost_center_budget/cost_center_budget.py:47
 msgid "A Cost Center Budget already exists for this cost center and start date."
+msgstr ""
+
+#. Description of the 'Booking Types' (Table) field in DocType 'Donation
+#. Management Settings'
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:44
+msgid "A booking shows every type whose GL Entry field matches one of the listed values."
 msgstr ""
 
 #: verein/contact_management/doctype/supporter/supporter.py:114
@@ -33,8 +39,8 @@ msgstr ""
 msgid "Access Level must be View or Manage."
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:220
-#: verein/public/js/donation_management/donors.js:383
+#: verein/public/js/donation_management/cost_center_bookings.js:227
+#: verein/public/js/donation_management/donors.js:392
 msgid "Account"
 msgstr ""
 
@@ -65,9 +71,9 @@ msgstr ""
 #. Label of the address_section (Section Break) field in DocType 'Supporter'
 #: verein/contact_management/doctype/network/network.json:53
 #: verein/contact_management/doctype/supporter/supporter.json:133
-#: verein/public/js/donation_management/donors.js:588
-#: verein/public/js/donation_management/donors.js:652
-#: verein/public/js/donation_management/donors.js:657
+#: verein/public/js/donation_management/donors.js:601
+#: verein/public/js/donation_management/donors.js:665
+#: verein/public/js/donation_management/donors.js:670
 msgid "Address"
 msgstr ""
 
@@ -76,7 +82,7 @@ msgstr ""
 #: verein/contact_management/doctype/network/network.json:58
 #: verein/contact_management/doctype/supporter/supporter.json:97
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:24
-#: verein/public/js/donation_management/donors.js:20
+#: verein/public/js/donation_management/donors.js:21
 msgid "Address Line 1"
 msgstr ""
 
@@ -85,38 +91,43 @@ msgstr ""
 #: verein/contact_management/doctype/network/network.json:77
 #: verein/contact_management/doctype/supporter/supporter.json:146
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:25
-#: verein/public/js/donation_management/donors.js:21
+#: verein/public/js/donation_management/donors.js:22
 msgid "Address Line 2"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:58
-#: verein/public/js/donation_management/donors.js:575
+#: verein/public/js/donation_management/donors.js:59
+#: verein/public/js/donation_management/donors.js:588
 msgid "Address List"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:230
+#: verein/public/js/donation_management/donors.js:237
 msgid "Address Modified"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:274
+#: verein/public/js/donation_management/cost_center_bookings.js:282
 msgid "All Accounts"
+msgstr ""
+
+#: verein/public/js/donation_management/table_controls.js:57
+msgid "All Types"
 msgstr ""
 
 #. Label of the allow_group_cost_centers (Check) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:18
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:19
 msgid "Allow Group Cost Centers"
 msgstr ""
 
 #. Description of the 'Allow Group Cost Centers' (Check) field in DocType
 #. 'Donation Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:15
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:16
 msgid "Allow group cost centers to be selected in Donation Management pages."
 msgstr ""
 
 #. Label of the amount_section (Section Break) field in DocType 'Cost Center
 #. Budget'
 #: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:43
+#: verein/public/js/donation_management/cost_center_bookings.js:224
 msgid "Amount"
 msgstr ""
 
@@ -140,7 +151,7 @@ msgstr ""
 #. Option for the 'Status' (Select) field in DocType 'Supporter Contact Change
 #. Request'
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:117
-#: verein/public/js/donation_management/donors.js:323
+#: verein/public/js/donation_management/donors.js:331
 msgid "Approved"
 msgstr ""
 
@@ -156,15 +167,26 @@ msgstr ""
 msgid "Balance could not be loaded."
 msgstr ""
 
+#. Label of the type_label (Data) field in DocType 'Donation Booking Type Rule'
+#: verein/donation_management/doctype/donation_booking_type_rule/donation_booking_type_rule.json:17
+msgid "Booking Type"
+msgstr ""
+
+#. Label of the booking_types (Table) field in DocType 'Donation Management
+#. Settings'
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:41
+msgid "Booking Types"
+msgstr ""
+
 #. Label of a Sidebar Item
 #: verein/donation_management/sidebar/donation_management/donation_management.json:27
-#: verein/public/js/donation_management/cost_center_bookings.js:25
-#: verein/public/js/donation_management/donors.js:218
-#: verein/public/js/donation_management/donors.js:591
+#: verein/public/js/donation_management/cost_center_bookings.js:26
+#: verein/public/js/donation_management/donors.js:224
+#: verein/public/js/donation_management/donors.js:604
 msgid "Bookings"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:153
+#: verein/public/js/donation_management/cost_center_bookings.js:159
 msgid "Bookings could not be loaded."
 msgstr ""
 
@@ -191,7 +213,7 @@ msgstr ""
 msgid "Budget Delta shows the difference between income and budget."
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:333
+#: verein/public/js/donation_management/donors.js:341
 #, python-brace-format
 msgid "Change Request: {0}"
 msgstr ""
@@ -209,17 +231,17 @@ msgstr ""
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:20
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:45
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:27
-#: verein/public/js/donation_management/donors.js:23
+#: verein/public/js/donation_management/donors.js:24
 msgid "City"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:269
+#: verein/public/js/donation_management/donors.js:276
 msgid "Collapse"
 msgstr ""
 
 #. Label of the company (Link) field in DocType 'Cost Center Access'
 #: verein/donation_management/doctype/cost_center_access/cost_center_access.json:31
-#: verein/public/js/donation_management/donors.js:556
+#: verein/public/js/donation_management/donors.js:567
 #: verein/public/js/donation_management/filters.js:21
 #: verein/public/js/donation_management/notifications.js:156
 msgid "Company"
@@ -233,7 +255,7 @@ msgstr ""
 #. Label of the contact_section (Section Break) field in DocType 'Supporter'
 #. Label of the contact_tab (Tab Break) field in DocType 'Supporter'
 #: verein/contact_management/doctype/supporter/supporter.json:92
-#: verein/public/js/donation_management/donors.js:283
+#: verein/public/js/donation_management/donors.js:290
 msgid "Contact"
 msgstr ""
 
@@ -257,17 +279,17 @@ msgstr ""
 #. 'Supporter'
 #. Label of the status (Select) field in DocType 'Supporter'
 #: verein/contact_management/doctype/supporter/supporter.json:202
-#: verein/public/js/donation_management/donors.js:313
+#: verein/public/js/donation_management/donors.js:321
 msgid "Contact Status"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:698
+#: verein/public/js/donation_management/donors.js:711
 msgid "Contact change request created."
 msgstr ""
 
 #. Description of the 'Cost Center Display' (Select) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:22
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:23
 msgid "Controls how cost centers are displayed in Donation Management selections."
 msgstr ""
 
@@ -289,7 +311,7 @@ msgstr ""
 #: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json:18
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:58
 #: verein/public/js/donation_management/cost_center_select.js:29
-#: verein/public/js/donation_management/donors.js:558
+#: verein/public/js/donation_management/donors.js:569
 #: verein/public/js/donation_management/filters.js:22
 msgid "Cost Center"
 msgstr ""
@@ -310,19 +332,19 @@ msgstr ""
 
 #. Label of the cost_center_display (Select) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:25
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:26
 msgid "Cost Center Display"
 msgstr ""
 
 #. Option for the 'Cost Center Display' (Select) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:26
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:27
 msgid "Cost Center Name"
 msgstr ""
 
 #. Option for the 'Cost Center Display' (Select) field in DocType 'Donation
 #. Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:26
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:27
 msgid "Cost Center Number and Name"
 msgstr ""
 
@@ -337,12 +359,12 @@ msgstr ""
 msgid "Cost Center {0} belongs to company {1}, not {2}."
 msgstr ""
 
-#: verein/donation_management/cost_center_bookings.py:35
-#: verein/donation_management/cost_center_dashboard.py:68
-#: verein/donation_management/cost_center_dashboard.py:111
+#: verein/donation_management/cost_center_bookings.py:44
+#: verein/donation_management/cost_center_dashboard.py:75
+#: verein/donation_management/cost_center_dashboard.py:118
 #: verein/donation_management/doctype/cost_center_access/cost_center_access.py:35
-#: verein/donation_management/supporter_donors.py:39
-#: verein/donation_management/supporter_donors.py:268
+#: verein/donation_management/supporter_donors.py:48
+#: verein/donation_management/supporter_donors.py:287
 #, python-brace-format
 msgid "Cost Center {0} was not found."
 msgstr ""
@@ -356,7 +378,7 @@ msgstr ""
 #: verein/contact_management/doctype/network/network.json:82
 #: verein/contact_management/doctype/supporter/supporter.json:102
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:28
-#: verein/public/js/donation_management/donors.js:24
+#: verein/public/js/donation_management/donors.js:25
 msgid "Country"
 msgstr ""
 
@@ -376,7 +398,7 @@ msgstr ""
 
 #: verein/public/js/donation_management/filters.js:136
 #: verein/public/js/donation_management/runtime.js:39
-#: verein/public/js/donation_management/table_controls.js:26
+#: verein/public/js/donation_management/table_controls.js:29
 msgid "Data could not be loaded."
 msgstr ""
 
@@ -384,8 +406,8 @@ msgstr ""
 #. Label of the date (Date) field in DocType 'Supporter Experience'
 #: verein/contact_management/doctype/experience/experience.json:43
 #: verein/contact_management/doctype/supporter_experience/supporter_experience.json:39
-#: verein/public/js/donation_management/cost_center_bookings.js:217
-#: verein/public/js/donation_management/donors.js:381
+#: verein/public/js/donation_management/cost_center_bookings.js:223
+#: verein/public/js/donation_management/donors.js:389
 msgid "Date"
 msgstr ""
 
@@ -419,7 +441,7 @@ msgstr ""
 msgid "Default Zoom"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:197
+#: verein/public/js/donation_management/cost_center_bookings.js:203
 #: verein/public/js/donation_management/cost_center_overview.js:188
 msgid "Difference"
 msgstr ""
@@ -433,11 +455,10 @@ msgstr ""
 msgid "Distance (km)"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:218
-#: verein/public/js/donation_management/donors.js:191
-#: verein/public/js/donation_management/donors.js:214
-#: verein/public/js/donation_management/donors.js:382
-#: verein/public/js/donation_management/donors.js:592
+#: verein/public/js/donation_management/donors.js:197
+#: verein/public/js/donation_management/donors.js:220
+#: verein/public/js/donation_management/donors.js:390
+#: verein/public/js/donation_management/donors.js:605
 msgid "Donation Amount"
 msgstr ""
 
@@ -445,6 +466,11 @@ msgstr ""
 #. Notification Rule'
 #: verein/donation_management/doctype/donation_notification_rule/donation_notification_rule.json:32
 msgid "Donation At or Above Threshold"
+msgstr ""
+
+#. Name of a DocType
+#: verein/donation_management/doctype/donation_booking_type_rule/donation_booking_type_rule.json:45
+msgid "Donation Booking Type Rule"
 msgstr ""
 
 #. Label of a Desktop Icon
@@ -457,7 +483,7 @@ msgstr ""
 #. Name of a role
 #: verein/donation_management/doctype/cost_center_access/cost_center_access.json:93
 #: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:86
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:56
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:65
 #: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json:48
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:178
 msgid "Donation Management Manager"
@@ -465,7 +491,7 @@ msgstr ""
 
 #. Name of a DocType
 #. Label of a Sidebar Item
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:44
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:53
 #: verein/donation_management/sidebar/donation_management/donation_management.json:74
 msgid "Donation Management Settings"
 msgstr ""
@@ -504,7 +530,7 @@ msgstr ""
 msgid "Donation at or above threshold"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:472
+#: verein/public/js/donation_management/donors.js:483
 msgid "Donation bookings could not be loaded."
 msgstr ""
 
@@ -512,19 +538,19 @@ msgstr ""
 msgid "Donation summary"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:211
+#: verein/public/js/donation_management/donors.js:217
 msgid "Donor"
 msgstr ""
 
 #. Label of a Sidebar Item
 #: verein/donation_management/sidebar/donation_management/donation_management.json:39
-#: verein/public/js/donation_management/donors.js:39
-#: verein/public/js/donation_management/donors.js:190
+#: verein/public/js/donation_management/donors.js:40
+#: verein/public/js/donation_management/donors.js:196
 msgid "Donors"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:149
-#: verein/public/js/donation_management/donors.js:625
+#: verein/public/js/donation_management/donors.js:155
+#: verein/public/js/donation_management/donors.js:638
 msgid "Donors could not be loaded."
 msgstr ""
 
@@ -554,9 +580,9 @@ msgstr ""
 #. Label of the email_address (Data) field in DocType 'Supporter'
 #: verein/contact_management/doctype/supporter/supporter.json:121
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:22
-#: verein/public/js/donation_management/donors.js:18
-#: verein/public/js/donation_management/donors.js:590
-#: verein/public/js/donation_management/donors.js:650
+#: verein/public/js/donation_management/donors.js:19
+#: verein/public/js/donation_management/donors.js:603
+#: verein/public/js/donation_management/donors.js:663
 msgid "Email Address"
 msgstr ""
 
@@ -575,16 +601,22 @@ msgstr ""
 msgid "Enter a positive threshold for large donations."
 msgstr ""
 
+#. Description of the 'Matching Values' (Small Text) field in DocType 'Donation
+#. Booking Type Rule'
+#: verein/donation_management/doctype/donation_booking_type_rule/donation_booking_type_rule.json:34
+msgid "Enter one value per line."
+msgstr ""
+
 #. Label of the error_message (Text) field in DocType 'Geocoding Job'
 #: verein/contact_management/doctype/geocoding_job/geocoding_job.json:60
 msgid "Error Message"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:269
+#: verein/public/js/donation_management/donors.js:276
 msgid "Expand"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:196
+#: verein/public/js/donation_management/cost_center_bookings.js:202
 #: verein/public/js/donation_management/cost_center_overview.js:187
 #: verein/public/js/donation_management/cost_center_overview.js:242
 #: verein/public/js/donation_management/cost_center_overview.js:329
@@ -645,7 +677,7 @@ msgstr ""
 msgid "Fieldname"
 msgstr ""
 
-#: verein/public/js/donation_management/table_controls.js:62
+#: verein/public/js/donation_management/table_controls.js:84
 #, python-brace-format
 msgid "Filter {0}"
 msgstr ""
@@ -654,14 +686,14 @@ msgstr ""
 msgid "Find Place"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:222
+#: verein/public/js/donation_management/donors.js:229
 msgid "First Donation"
 msgstr ""
 
 #. Label of the first_name (Data) field in DocType 'Supporter'
 #: verein/contact_management/doctype/supporter/supporter.json:49
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:20
-#: verein/public/js/donation_management/donors.js:16
+#: verein/public/js/donation_management/donors.js:17
 msgid "First Name"
 msgstr ""
 
@@ -675,7 +707,7 @@ msgstr ""
 msgid "From Date"
 msgstr ""
 
-#: verein/donation_management/cost_center_dashboard.py:233
+#: verein/donation_management/cost_center_dashboard.py:240
 msgid "From Date cannot be after To Date."
 msgstr ""
 
@@ -688,6 +720,11 @@ msgstr ""
 #. Delivery'
 #: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:27
 msgid "GL Entry"
+msgstr ""
+
+#. Label of the gl_field (Select) field in DocType 'Donation Booking Type Rule'
+#: verein/donation_management/doctype/donation_booking_type_rule/donation_booking_type_rule.json:25
+msgid "GL Entry Field"
 msgstr ""
 
 #. Label of the gender (Link) field in DocType 'Supporter'
@@ -734,14 +771,14 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:195
+#: verein/public/js/donation_management/cost_center_bookings.js:201
 #: verein/public/js/donation_management/cost_center_overview.js:186
 #: verein/public/js/donation_management/cost_center_overview.js:236
 #: verein/public/js/donation_management/cost_center_overview.js:328
 msgid "Income"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:197
+#: verein/public/js/donation_management/cost_center_bookings.js:203
 #: verein/public/js/donation_management/cost_center_overview.js:188
 msgid "Income - Expense"
 msgstr ""
@@ -776,7 +813,7 @@ msgstr ""
 msgid "Last Digest Date"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:226
+#: verein/public/js/donation_management/donors.js:233
 msgid "Last Donation"
 msgstr ""
 
@@ -787,7 +824,7 @@ msgstr ""
 #. Label of the last_name (Data) field in DocType 'Supporter'
 #: verein/contact_management/doctype/supporter/supporter.json:55
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:21
-#: verein/public/js/donation_management/donors.js:17
+#: verein/public/js/donation_management/donors.js:18
 msgid "Last Name"
 msgstr ""
 
@@ -820,18 +857,18 @@ msgstr ""
 msgid "Linked Supporters"
 msgstr ""
 
-#: verein/public/js/donation_management/presentation.js:81
+#: verein/public/js/donation_management/presentation.js:87
 msgid "Load More"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:371
+#: verein/public/js/donation_management/donors.js:379
 msgid "Load More Bookings"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:162
+#: verein/public/js/donation_management/cost_center_bookings.js:168
 #: verein/public/js/donation_management/cost_center_overview.js:158
-#: verein/public/js/donation_management/donors.js:158
-#: verein/public/js/donation_management/donors.js:611
+#: verein/public/js/donation_management/donors.js:164
+#: verein/public/js/donation_management/donors.js:624
 msgid "Loading data..."
 msgstr ""
 
@@ -840,8 +877,8 @@ msgstr ""
 msgid "Loading linked supporters..."
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:352
-#: verein/public/js/donation_management/presentation.js:80
+#: verein/public/js/donation_management/donors.js:360
+#: verein/public/js/donation_management/presentation.js:86
 msgid "Loading..."
 msgstr ""
 
@@ -899,6 +936,12 @@ msgstr ""
 msgid "Matched Tags"
 msgstr ""
 
+#. Label of the match_values (Small Text) field in DocType 'Donation Booking
+#. Type Rule'
+#: verein/donation_management/doctype/donation_booking_type_rule/donation_booking_type_rule.json:33
+msgid "Matching Values"
+msgstr ""
+
 #: verein/public/js/donation_management/cost_center_overview.js:327
 msgid "Month"
 msgstr ""
@@ -915,7 +958,7 @@ msgstr ""
 #: verein/contact_management/doctype/network_type/network_type.json:18
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:16
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:42
-#: verein/public/js/donation_management/donors.js:587
+#: verein/public/js/donation_management/donors.js:600
 msgid "Name"
 msgstr ""
 
@@ -974,27 +1017,27 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:232
+#: verein/public/js/donation_management/cost_center_bookings.js:239
 msgid "No bookings found for the selected filters."
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:682
+#: verein/public/js/donation_management/donors.js:695
 msgid "No contact changes were entered."
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:86
+#: verein/public/js/donation_management/cost_center_bookings.js:87
 #: verein/public/js/donation_management/cost_center_overview.js:60
-#: verein/public/js/donation_management/donors.js:87
+#: verein/public/js/donation_management/donors.js:88
 #: verein/public/js/donation_management/notifications.js:110
 msgid "No cost centers have been shared with you yet."
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:361
+#: verein/public/js/donation_management/donors.js:369
 msgid "No donation bookings found."
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:243
-#: verein/public/js/donation_management/donors.js:621
+#: verein/public/js/donation_management/donors.js:250
+#: verein/public/js/donation_management/donors.js:634
 msgid "No donors found for the selected filters."
 msgstr ""
 
@@ -1071,7 +1114,7 @@ msgstr ""
 msgid "Only pending requests can be rejected."
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:332
+#: verein/public/js/donation_management/donors.js:340
 msgid "Open Change Request"
 msgstr ""
 
@@ -1089,7 +1132,7 @@ msgstr ""
 #: verein/contact_management/doctype/geocoding_job/geocoding_job.json:45
 #: verein/donation_management/doctype/donation_notification_delivery/donation_notification_delivery.json:46
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:117
-#: verein/public/js/donation_management/donors.js:322
+#: verein/public/js/donation_management/donors.js:330
 msgid "Pending"
 msgstr ""
 
@@ -1099,7 +1142,7 @@ msgstr ""
 #. Contact Change Request'
 #: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:30
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:77
-#: verein/public/js/donation_management/donors.js:562
+#: verein/public/js/donation_management/donors.js:573
 #: verein/public/js/donation_management/filters.js:26
 msgid "Period"
 msgstr ""
@@ -1108,9 +1151,9 @@ msgstr ""
 #: verein/contact_management/doctype/supporter/supporter.json:128
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:19
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:23
-#: verein/public/js/donation_management/donors.js:19
-#: verein/public/js/donation_management/donors.js:589
-#: verein/public/js/donation_management/donors.js:651
+#: verein/public/js/donation_management/donors.js:20
+#: verein/public/js/donation_management/donors.js:602
+#: verein/public/js/donation_management/donors.js:664
 msgid "Phone"
 msgstr ""
 
@@ -1143,7 +1186,7 @@ msgstr ""
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:21
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:46
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:26
-#: verein/public/js/donation_management/donors.js:22
+#: verein/public/js/donation_management/donors.js:23
 msgid "Postal Code"
 msgstr ""
 
@@ -1213,12 +1256,12 @@ msgstr ""
 #. Option for the 'Status' (Select) field in DocType 'Supporter Contact Change
 #. Request'
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:117
-#: verein/public/js/donation_management/donors.js:324
+#: verein/public/js/donation_management/donors.js:332
 msgid "Rejected"
 msgstr ""
 
-#: verein/public/js/donation_management/cost_center_bookings.js:219
-#: verein/public/js/donation_management/donors.js:384
+#: verein/public/js/donation_management/cost_center_bookings.js:226
+#: verein/public/js/donation_management/donors.js:393
 msgid "Remarks"
 msgstr ""
 
@@ -1239,8 +1282,8 @@ msgstr ""
 msgid "Request"
 msgstr ""
 
-#: verein/public/js/donation_management/donors.js:483
-#: verein/public/js/donation_management/donors.js:507
+#: verein/public/js/donation_management/donors.js:494
+#: verein/public/js/donation_management/donors.js:518
 msgid "Request Change"
 msgstr ""
 
@@ -1309,6 +1352,16 @@ msgstr ""
 msgid "Reviewed On"
 msgstr ""
 
+#: verein/donation_management/booking_types.py:61
+#, python-brace-format
+msgid "Row {0}: enter whole numbers for this GL Entry field."
+msgstr ""
+
+#: verein/donation_management/booking_types.py:51
+#, python-brace-format
+msgid "Row {0}: select a GL Entry field, enter matching values and use a unique booking type."
+msgstr ""
+
 #. Label of the salutation (Link) field in DocType 'Supporter'
 #: verein/contact_management/doctype/supporter/supporter.json:67
 msgid "Salutation"
@@ -1325,8 +1378,8 @@ msgstr ""
 
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:421
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.js:486
-#: verein/public/js/donation_management/donors.js:565
-#: verein/public/js/donation_management/table_controls.js:67
+#: verein/public/js/donation_management/donors.js:578
+#: verein/public/js/donation_management/table_controls.js:89
 msgid "Search"
 msgstr ""
 
@@ -1347,7 +1400,7 @@ msgstr ""
 msgid "Searching..."
 msgstr ""
 
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.py:53
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.py:61
 msgid "Select a Supporter field that can be shared with request readers."
 msgstr ""
 
@@ -1412,7 +1465,7 @@ msgstr ""
 
 #. Label of the contact_status_details (Long Text) field in DocType 'Supporter'
 #: verein/contact_management/doctype/supporter/supporter.json:216
-#: verein/public/js/donation_management/donors.js:664
+#: verein/public/js/donation_management/donors.js:677
 msgid "Status Details"
 msgstr ""
 
@@ -1452,7 +1505,7 @@ msgstr ""
 
 #. Label of the review_supporter_display_field (Select) field in DocType
 #. 'Donation Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:33
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:34
 msgid "Supporter Field in Contact Change Requests"
 msgstr ""
 
@@ -1478,7 +1531,7 @@ msgstr ""
 #: verein/contact_management/doctype/supporter/supporter.json:268
 #: verein/donation_management/doctype/cost_center_access/cost_center_access.json:81
 #: verein/donation_management/doctype/cost_center_budget/cost_center_budget.json:74
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:50
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:59
 #: verein/donation_management/doctype/donation_notification_preferences/donation_notification_preferences.json:44
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.json:161
 msgid "System Manager"
@@ -1496,7 +1549,7 @@ msgstr ""
 
 #. Description of the 'Supporter Field in Contact Change Requests' (Select)
 #. field in DocType 'Donation Management Settings'
-#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:30
+#: verein/donation_management/doctype/donation_management_settings/donation_management_settings.json:31
 msgid "The selected field is visible to everyone who can read the contact change request."
 msgstr ""
 
@@ -1544,6 +1597,10 @@ msgstr ""
 #: verein/contact_management/doctype/network/network.json:46
 #: verein/contact_management/doctype/supporter_experience/supporter_experience.json:30
 #: verein/contact_management/page/geo_radius_search/geo_radius_search.py:44
+#: verein/public/js/donation_management/cost_center_bookings.js:225
+#: verein/public/js/donation_management/donors.js:226
+#: verein/public/js/donation_management/donors.js:391
+#: verein/public/js/donation_management/donors.js:576
 msgid "Type"
 msgstr ""
 
@@ -1576,16 +1633,21 @@ msgstr ""
 msgid "View bookings"
 msgstr ""
 
-#: verein/donation_management/cost_center_bookings.py:30
-#: verein/donation_management/cost_center_dashboard.py:63
-#: verein/donation_management/cost_center_dashboard.py:107
+#: verein/public/js/donation_management/donors.js:575
+#: verein/public/js/donation_management/table_controls.js:54
+msgid "Without Type"
+msgstr ""
+
+#: verein/donation_management/cost_center_bookings.py:39
+#: verein/donation_management/cost_center_dashboard.py:70
+#: verein/donation_management/cost_center_dashboard.py:114
 #: verein/donation_management/doctype/supporter_contact_change_request/supporter_contact_change_request.py:85
-#: verein/donation_management/supporter_donors.py:34
-#: verein/donation_management/supporter_donors.py:263
+#: verein/donation_management/supporter_donors.py:43
+#: verein/donation_management/supporter_donors.py:282
 msgid "You are not allowed to access this cost center."
 msgstr ""
 
-#: verein/donation_management/cost_center_dashboard.py:186
+#: verein/donation_management/cost_center_dashboard.py:193
 msgid "You are not allowed to manage budgets for this cost center."
 msgstr ""
 

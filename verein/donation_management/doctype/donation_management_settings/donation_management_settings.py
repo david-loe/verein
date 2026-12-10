@@ -4,6 +4,8 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from verein.donation_management.booking_types import compile_booking_types, get_booking_type_fields
+
 
 def get_review_supporter_display_fields():
 	meta = frappe.get_meta("Supporter")
@@ -24,13 +26,18 @@ class DonationManagementSettings(Document):
 
 	if TYPE_CHECKING:
 		from frappe.types import DF
+		from verein.donation_management.doctype.donation_booking_type_rule.donation_booking_type_rule import DonationBookingTypeRule
 
 		allow_group_cost_centers: DF.Check
+		booking_types: DF.Table[DonationBookingTypeRule]
 		cost_center_display: DF.Literal["Cost Center Name", "Cost Center Number and Name"]
 		review_supporter_display_field: DF.Literal[None]
 	# end: auto-generated types
 
 	def onload(self) -> None:
+		if self.has_permlevel_access_to("booking_types", permission_type="read"):
+			self.set_onload("booking_type_fields", sorted(get_booking_type_fields()))
+
 		field = self.meta.get_field("review_supporter_display_field")
 		if not field or not self.has_permlevel_access_to(field.fieldname, field, permission_type="read"):
 			return
@@ -44,6 +51,7 @@ class DonationManagementSettings(Document):
 		)
 
 	def validate(self) -> None:
+		compile_booking_types(self.booking_types, validate=True)
 		fieldname = self.get("review_supporter_display_field")
 		if (
 			fieldname
