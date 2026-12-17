@@ -47,7 +47,6 @@ verein.contact_management.GeoRadiusSearchPage = class GeoRadiusSearchPage {
 		this.sourceContext = null;
 		this.selectedLocationLabel = null;
 		this.mapDefaults = { ...FALLBACK_MAP_DEFAULTS };
-		this.mapDefaultsPromise = this.load_map_defaults();
 		this.page = frappe.ui.make_app_page({
 			parent: wrapper,
 			title: __("Geo Radius Search"),
@@ -56,6 +55,7 @@ verein.contact_management.GeoRadiusSearchPage = class GeoRadiusSearchPage {
 		this.inject_styles();
 		this.make_controls();
 		this.make_layout();
+		this.mapReady = this.init_map();
 		this.refresh();
 	}
 
@@ -559,7 +559,6 @@ verein.contact_management.GeoRadiusSearchPage = class GeoRadiusSearchPage {
 				lon: button.attr("data-longitude"),
 			});
 		});
-		this.init_map();
 		this.on_doctype_change();
 	}
 
@@ -583,10 +582,11 @@ verein.contact_management.GeoRadiusSearchPage = class GeoRadiusSearchPage {
 		}
 	}
 
-	init_map() {
-		if (this.map) {
-			return;
-		}
+	async init_map() {
+		await Promise.all([
+			this.load_map_defaults(),
+			frappe.require(["leaflet.bundle.js", "leaflet.bundle.css"]),
+		]);
 
 		const mapDefaults = frappe.utils.map_defaults || {};
 		if (L?.Icon?.Default && mapDefaults.image_path) {
@@ -668,7 +668,7 @@ verein.contact_management.GeoRadiusSearchPage = class GeoRadiusSearchPage {
 	}
 
 	async refresh() {
-		await this.mapDefaultsPromise;
+		await this.mapReady;
 
 		const routeOptions = frappe.route_options;
 		if (!routeOptions) {
@@ -776,7 +776,8 @@ verein.contact_management.GeoRadiusSearchPage = class GeoRadiusSearchPage {
 		this.geocodeResultsWrapper.html(rows);
 	}
 
-	select_geocode_result(result) {
+	async select_geocode_result(result) {
+		await this.mapReady;
 		this.queryInput.val(result.display_name || "");
 		this.selectedLocationLabel = result.display_name || __("Selected place");
 		this.set_coordinates(result.lat, result.lon);
